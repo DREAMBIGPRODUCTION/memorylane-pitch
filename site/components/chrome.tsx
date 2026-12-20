@@ -8,33 +8,28 @@ export function Chrome() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const nodes = nav
-      .map((item) => document.getElementById(item.id))
-      .filter((node): node is HTMLElement => node !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActive(visible.target.id);
-      },
-      { rootMargin: "-20% 0px -55% 0px", threshold: [0.15, 0.4, 0.75] },
-    );
-
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     const onScroll = () => {
       const root = document.documentElement;
       const max = root.scrollHeight - root.clientHeight;
       setProgress(max > 0 ? root.scrollTop / max : 0);
+
+      const line = window.scrollY + Math.min(180, window.innerHeight * 0.3);
+      let current: string = nav[0].id;
+      for (const item of nav) {
+        const node = document.getElementById(item.id);
+        if (!node) continue;
+        const top = node.getBoundingClientRect().top + window.scrollY;
+        if (top <= line) current = item.id;
+      }
+      setActive(current);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (

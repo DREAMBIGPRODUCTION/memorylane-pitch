@@ -1,3 +1,4 @@
+import { EXISTING_BOOTH_RULE } from "@/lib/content";
 import { buildPlan, type PhaseId } from "@/lib/plan";
 import {
   CITY_COUNT,
@@ -26,7 +27,6 @@ import {
   PACE_BASE,
   PACE_HIGH,
   PACE_MID,
-  PARTNER,
   RATE_LOW,
   RATE_LINE_20,
   RATE_LINE_HIGH,
@@ -66,7 +66,7 @@ const PHASE_COPY: Record<PhaseId, { title: string; body: string }> = {
   },
   exit: {
     title: "Run the full fleet, then sell.",
-    body: "No new booths. All 200 earn for the whole year at the evaluation average. This year matches the company valuation. The last note pays off before the sale. The sale is at the end of month 36.",
+    body: "No new booths. All 200 earn for the company for the whole year at the evaluation average. Commission is on the 196 machines this plan places. The 4 already on the ground are outside the agreement: commission on them stays with you, the 20% covers the whole company including them, and they stay open to relocation subject to their venue contracts. This year matches the company valuation. The last note pays off before the sale. The sale is at the end of month 36.",
   },
 };
 
@@ -161,14 +161,11 @@ export function PlanPage() {
               <span>Plan</span>
               <span className="acc">Short to the sale</span>
             </p>
-            <h2>Thirty-six months, in order.</h2>
+            <h1>Thirty-six months, in order.</h1>
             <p className="deck">
-              {PARTNER} will bring the booth count up to {EXIT_BOOTHS}. {PARTNER} has the right to
-              install {EXIT_BOOTHS} booths. The {EXISTING_BOOTHS} already on the ground are not part
-              of those {EXIT_BOOTHS}. The company cannot reassign that right. Other partners may
-              work placements of their own. Those do not replace the {EXIT_BOOTHS} {PARTNER} has the
-              right to install. This plan places the {totals.placed} new machines that take the
-              count from {EXISTING_BOOTHS} to {EXIT_BOOTHS}.
+              This plan places the {totals.placed} new machines that take the count from{" "}
+              {EXISTING_BOOTHS} to {EXIT_BOOTHS}. The install right is in the offer.{" "}
+              {EXISTING_BOOTH_RULE}
             </p>
             <p className="deck">
               The written set is the{" "}
@@ -180,12 +177,11 @@ export function PlanPage() {
               agreement is for counsel. It is not legal advice, and it is not signed.
             </p>
             <p className="deck">
-              {EXISTING_BOOTHS} booths are already on the ground. This plan places the other{" "}
-              {totals.placed}, stands up {CITY_COUNT} cities, and reaches the sale at the end of
-              month {HOLD_MONTHS}. The exit year is the company evaluation: {money(EVAL_MONTH)}{" "}
-              gross per booth per month, {EXIT_BOOTHS} booths in place the whole year.
-              Dreamstate&apos;s revenue in this plan is the commission. The company&apos;s EBITDA
-              and the sale are separate.
+              The plan stands up {CITY_COUNT} cities and reaches the sale at the end of month{" "}
+              {HOLD_MONTHS}. The exit year is the company evaluation: {money(EVAL_MONTH)} gross per
+              booth per month, {EXIT_BOOTHS} booths in place the whole year. My revenue in this
+              plan is the commission on the machines I place. The company&apos;s EBITDA and the
+              sale are separate.
             </p>
             <p className="deck">
               The budget uses the long end of the hard-money window, {HARD_MONEY_MONTHS_LONG}{" "}
@@ -222,10 +218,12 @@ export function PlanPage() {
             </p>
             <h2>Each phase, then each month.</h2>
             <p className="deck">
-              Gross is {money(EVAL_MONTH)} times the booths earning that month. These rows are direct
-              rooms: venue {percent(0.2)}, then maintenance, then commission on each machine’s own
-              year. Monthly gross sets the rate. Commission brackets reset at month 13 and month
-              25. City management is {money(CITY_OVERHEAD)} a month for each city that is open.
+              Gross is {money(EVAL_MONTH)} times the booths earning that month, including the{" "}
+              {EXISTING_BOOTHS} already on the ground. Commission is on the placed machines only.
+              These rows are direct rooms: venue {percent(0.2)}, then maintenance, then commission
+              on each placed machine’s own year. Monthly gross sets the rate. Commission brackets
+              reset at month 13 and month 25. City management is {money(CITY_OVERHEAD)} a month for
+              each city that is open.
               The management fee starts at {money(MANAGEMENT_FEE)} in month {MANAGEMENT_FEE_START}{" "}
               and steps to {money(MANAGEMENT_FEE_STEP)} once company cash, before the fee, has
               stayed above {money(MANAGEMENT_FEE_TRIGGER)} for three months. Travel of{" "}
@@ -233,19 +231,19 @@ export function PlanPage() {
               the build notes. EBITDA is what remains after commission, the fee, city management,
               and that travel.
             </p>
-            <div className="ledger-wrap">
+            <div className="ledger-wrap" tabIndex={0}>
               <table className="ledger wide">
                 <caption className="sr-only">Phase budget rolling up to the 36-month total</caption>
                 <thead>
                   <tr>
-                    <th>Phase</th>
-                    <th>Placed</th>
-                    <th>Gross</th>
-                    <th>Travel in the notes</th>
-                    <th>Management fee</th>
-                    <th>EBITDA</th>
-                    <th>Company principal</th>
-                    <th>Interest</th>
+                    <th scope="col">Phase</th>
+                    <th scope="col">Placed</th>
+                    <th scope="col">Gross</th>
+                    <th scope="col">Travel in the notes</th>
+                    <th scope="col">Management fee</th>
+                    <th scope="col">EBITDA</th>
+                    <th scope="col">Company principal</th>
+                    <th scope="col">Interest</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -289,25 +287,25 @@ export function PlanPage() {
               {money(totals.commission)} of commission. The management fee is paid on top of that
               commission. The exit year on its own
               is the valuation: gross {money(phases[2].gross)}, EBITDA {money(phases[2].ebitda)}.
-              The month-by-month workbook is the earlier machine schedule. These rows are the
-              budget, with the fee, the travel reserve, and the rate set by monthly gross.
+              These rows are the budget, with the fee, the travel reserve, and the rate set by
+              monthly gross. {EXISTING_BOOTH_RULE} Gross includes those booths. Commission does not.
             </p>
 
             <h3 className="subhead">Month by month</h3>
-            <div className="ledger-wrap">
+            <div className="ledger-wrap" tabIndex={0}>
               <table className="ledger wide">
                 <caption className="sr-only">Monthly operating budget and loan payments</caption>
                 <thead>
                   <tr>
-                    <th>Month</th>
-                    <th>Placed</th>
-                    <th>Earning</th>
-                    <th>Gross</th>
-                    <th>Commission</th>
-                    <th>Cities</th>
-                    <th>EBITDA</th>
-                    <th>Company principal</th>
-                    <th>Interest</th>
+                    <th scope="col">Month</th>
+                    <th scope="col">Placed</th>
+                    <th scope="col">Earning</th>
+                    <th scope="col">Gross</th>
+                    <th scope="col">Commission</th>
+                    <th scope="col">Cities</th>
+                    <th scope="col">EBITDA</th>
+                    <th scope="col">Company principal</th>
+                    <th scope="col">Interest</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -343,7 +341,7 @@ export function PlanPage() {
               <span>Revenue</span>
               <span className="acc">Commission alone</span>
             </p>
-            <h2>What Dreamstate collects, month by month.</h2>
+            <h2>What I collect, month by month.</h2>
             <p className="deck">
               Commission is the rate monthly gross sets, paid on each machine&apos;s net. The
               management fee is on top of it, from month {MANAGEMENT_FEE_START}. Neither figure is
@@ -355,7 +353,8 @@ export function PlanPage() {
             <p className="deck">
               Over {HOLD_MONTHS} months the commission is {money(totals.commission)}. The company
               pays the notes, so that commission stays whole. Once {EXIT_BOOTHS} booths are
-              earning, the commission is {money(fleetMonth)} a month. Months 33 through{" "}
+              earning, commission on the {totals.placed} placed machines is {money(fleetMonth)} a
+              month. Months 33 through{" "}
               {HOLD_MONTHS} are after the last note, so that {money(fleetMonth)} stays.
             </p>
 
@@ -369,17 +368,17 @@ export function PlanPage() {
               {money(PACE_HIGH)}, gross is at or above {money(RATE_LINE_HIGH)}, so those months are
               30% on the whole net.
             </p>
-            <div className="ledger-wrap">
+            <div className="ledger-wrap" tabIndex={0}>
               <table className="ledger">
                 <caption className="sr-only">
                   Full-year commission if every booth ran at one pace
                 </caption>
                 <thead>
                   <tr>
-                    <th>Pace</th>
-                    <th>Gross per booth</th>
-                    <th>Commission, one year</th>
-                    <th>Average month</th>
+                    <th scope="col">Pace</th>
+                    <th scope="col">Gross per booth</th>
+                    <th scope="col">Commission, one year</th>
+                    <th scope="col">Average month</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -396,17 +395,17 @@ export function PlanPage() {
             </div>
 
             <h3 className="subhead">Each month of this plan</h3>
-            <div className="ledger-wrap">
+            <div className="ledger-wrap" tabIndex={0}>
               <table className="ledger wide">
                 <caption className="sr-only">Monthly commission revenue</caption>
                 <thead>
                   <tr>
-                    <th>Month</th>
-                    <th>Earning</th>
-                    <th>Commission</th>
-                    <th>Management fee</th>
-                    <th>Kept this month</th>
-                    <th>Commission in hand</th>
+                    <th scope="col">Month</th>
+                    <th scope="col">Earning</th>
+                    <th scope="col">Commission</th>
+                    <th scope="col">Management fee</th>
+                    <th scope="col">Kept this month</th>
+                    <th scope="col">Commission in hand</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -444,7 +443,7 @@ export function PlanPage() {
               <a className="text-link" href="/memory-lane-proposal.pdf">
                 written proposal
               </a>{" "}
-              is the same budget. The spreadsheet on file is an earlier schedule.
+              is the same budget.
             </p>
           </div>
         </section>
@@ -480,7 +479,7 @@ export function PlanPage() {
               month. Over{" "}
               {HOLD_MONTHS} months the commission is {cash(lowSum.commission)}. The company pays
               the notes, including the travel in them, so that commission is not reduced. The
-              management fee is added on top. Dreamstate keeps {cash(lowSum.dreamstateCash)}. The
+              management fee is added on top. I keep {cash(lowSum.dreamstateCash)}. The
               company keeps {cash(lowSum.companyCash)} after commission, the fee, the city
               allowance, the install, and the full interest and principal. Together, after every
               outside bill, the {HOLD_MONTHS} months leave{" "}
@@ -489,26 +488,26 @@ export function PlanPage() {
             </p>
             <p>
               Once {EXIT_BOOTHS} booths are earning and the last note is paid, a month leaves the
-              company {cash(lowSteady.companyCash)} and Dreamstate {cash(lowSteady.dreamstateCash)},{" "}
+              company {cash(lowSteady.companyCash)} and I keep {cash(lowSteady.dreamstateCash)},{" "}
               {cash(lowSteady.combinedCash)} together. Months 33 through {HOLD_MONTHS} are that
               month. {lowCompanyDown.length === 0 && lowDreamDown.length === 0
                 ? "No month goes negative for either side, including the balloon months. The running total is there because a balloon is paid from cash already earned."
                 : "A balloon month can go negative while the running total is still positive."}{" "}
               The thinnest company month is month {lowThinCompany.month},{" "}
               {cash(lowThinCompany.companyCash)}, with {lowThinCompany.earning} booths earning.
-              The thinnest Dreamstate month is month {lowThinDream.month},{" "}
+              The thinnest month for me is month {lowThinDream.month},{" "}
               {cash(lowThinDream.dreamstateCash)}. The commission is not used to pay a note.
             </p>
-            <div className="ledger-wrap">
+            <div className="ledger-wrap" tabIndex={0}>
               <table className="ledger">
                 <caption className="sr-only">Low-end cash by phase</caption>
                 <thead>
                   <tr>
-                    <th>Phase</th>
-                    <th>Company keeps</th>
-                    <th>Dreamstate keeps</th>
-                    <th>Together</th>
-                    <th>Install</th>
+                    <th scope="col">Phase</th>
+                    <th scope="col">Company keeps</th>
+                    <th scope="col">I keep</th>
+                    <th scope="col">Together</th>
+                    <th scope="col">Install</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -539,22 +538,22 @@ export function PlanPage() {
             </div>
 
             <h3 className="subhead">Each month at {money(PACE_BASE)}</h3>
-            <div className="ledger-wrap">
+            <div className="ledger-wrap" tabIndex={0}>
               <table className="ledger wide">
                 <caption className="sr-only">
                   Monthly cash at the low end after install and hard-money payments
                 </caption>
                 <thead>
                   <tr>
-                    <th>Month</th>
-                    <th>Earning</th>
-                    <th>New</th>
-                    <th>Install</th>
-                    <th>Company</th>
-                    <th>Company so far</th>
-                    <th>Dreamstate</th>
-                    <th>Dreamstate so far</th>
-                    <th>Together</th>
+                    <th scope="col">Month</th>
+                    <th scope="col">Earning</th>
+                    <th scope="col">New</th>
+                    <th scope="col">Install</th>
+                    <th scope="col">Company</th>
+                    <th scope="col">Company so far</th>
+                    <th scope="col">I keep</th>
+                    <th scope="col">I keep, so far</th>
+                    <th scope="col">Together</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -591,7 +590,7 @@ export function PlanPage() {
             </div>
             <p className="fine">
               Company is machine net, minus commission, the management fee, the city allowance, the
-              install, the full interest, and the full principal balloon. Dreamstate is the
+              install, the full interest, and the full principal balloon. I keep the
               commission plus the fee. Together is machine net, minus the city allowance, the
               install, the full interest, and the full balloon. The two keeps add up to together.
               Travel is inside the balloon,
@@ -604,7 +603,7 @@ export function PlanPage() {
               <a className="text-link" href="/memory-lane-proposal.pdf">
                 written proposal
               </a>{" "}
-              is this budget. The spreadsheet on file is an earlier schedule.
+              is this budget.
             </p>
           </div>
         </section>
@@ -613,26 +612,21 @@ export function PlanPage() {
           <div className="chapter-inner">
             <p className="eyebrow">
               <span>Holds</span>
-              <span className="acc">What Dreamstate has to do</span>
+              <span className="acc">What I have to do</span>
             </p>
             <h2>Milestones, and the work behind them.</h2>
             <p className="deck">
-              These are the marks {PARTNER} can be held to. A site Memory Lane declines in writing
-              is not a missed placement. Dreamstate does not install on a site that has not been
-              approved.
+              These are the marks I can be held to. A site Memory Lane declines in writing is not a
+              missed placement. I do not install on a site that has not been approved.
             </p>
             <ol className="steps">
               <li className="step">
                 <p className="kicker">The role</p>
                 <h3>Creative Strategist Officer. The right to install {EXIT_BOOTHS}.</h3>
                 <p>
-                  {PARTNER} will bring the booth count up to {EXIT_BOOTHS}. {PARTNER} has the right
-                  to install {EXIT_BOOTHS} booths. The {EXISTING_BOOTHS} already on the ground are
-                  not part of those {EXIT_BOOTHS}. The company cannot reassign that right. Other
-                  partners may work placements of their own. Those are additional, and they do not
-                  replace the {EXIT_BOOTHS} {PARTNER} has the right to install. This plan places{" "}
-                  {totals.placed} new machines, which takes the count from {EXISTING_BOOTHS} to{" "}
-                  {EXIT_BOOTHS}.
+                  This plan places {totals.placed} new machines, which takes the count from{" "}
+                  {EXISTING_BOOTHS} to {EXIT_BOOTHS}. {EXISTING_BOOTH_RULE} The install right is in
+                  the offer.
                 </p>
               </li>
               <li className="step">
@@ -647,7 +641,7 @@ export function PlanPage() {
                 <p className="kicker">Month 6</p>
                 <h3>The first {NEW_BOOTHS} are in, or declined.</h3>
                 <p>
-                  Dreamstate originates the rooms, installs the booths that are approved, supplies
+                  I originate the rooms, install the booths that are approved, supply
                   them, and has standing management in the cities those booths land in. This budget
                   has two cities open by month 6.
                 </p>
@@ -659,7 +653,7 @@ export function PlanPage() {
                   Nine months after a group of booths is financed, the company pays that draw,
                   including the travel in it, and the interest. Commission is not used. The payment
                   does not change the {percent(EQUITY_SHARE)} equity. The management fee is not a
-                  loan payment. Memory Lane follows Dreamstate’s direction in securing reasonable
+                  loan payment. Memory Lane follows my direction in securing reasonable
                   financing, according to the rate of growth and the ability to scale. Memory Lane
                   furnishes the current finances, keeps the accounting, maintains the manufacturer,
                   and keeps the software, the tracking, and the backend requests that make the
@@ -689,23 +683,24 @@ export function PlanPage() {
                 <h3>Price it before the crew is booked.</h3>
                 <p>
                   A temporary photobooth install splits its profit 50/50 after the show costs. Income
-                  in that contract that is not the booth is Dreamstate&apos;s. Dreamstate may also
-                  take real estate development and event production for these clients on its own
-                  account, outside the company. None of that is in this monthly budget.
+                  in that contract that is not the booth is mine. I may also take real estate
+                  development and event production for these clients on my own account, outside
+                  the company. None of that is in this monthly budget.
                 </p>
               </li>
               <li className="step">
                 <p className="kicker">Month {HOLD_MONTHS}</p>
                 <h3>Sell the company.</h3>
                 <p>
-                  The hard-money notes are already paid off. Dreamstate holds {percent(EQUITY_SHARE)}
-                  . Memory Lane holders hold the rest. In this model the monthly commission ends at
-                  the sale.
+                  The hard-money notes are already paid off. I hold {percent(EQUITY_SHARE)}, and that
+                  stake covers the whole company, including the {EXISTING_BOOTHS} booths already on
+                  the ground. Memory Lane holders hold the rest. In this model the monthly
+                  commission ends at the sale.
                 </p>
               </li>
             </ol>
 
-            <h3 className="subhead">What Dreamstate is responsible for</h3>
+            <h3 className="subhead">What I am responsible for</h3>
             <div className="split">
               <article className="card">
                 <p className="kicker">Operating</p>
@@ -737,7 +732,7 @@ export function PlanPage() {
                 <p>
                   No introductions before the signature. No equity sold to fund booths. No event
                   crew, truck, or grant inside the monthly rate. Real estate development and event
-                  production Dreamstate does on its own account are not company revenue.
+                  production I do on my own account are not company revenue.
                 </p>
                 <p>
                   Memory Lane approves every site, owns the machines, and pays the notes.
@@ -747,8 +742,8 @@ export function PlanPage() {
             <p className="fine">
               This is the planning order for a sale at the end of year {HOLD_YEARS}. It is not an
               appraisal, not a loan quote, and not a promise that every city opens in a named
-              sequence. The month rows are the budget. The milestones are what Dreamstate is
-              accountable for.
+              sequence. The month rows are the budget. The milestones are what I am accountable
+              for.
             </p>
           </div>
         </section>

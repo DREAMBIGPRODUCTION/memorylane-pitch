@@ -308,7 +308,7 @@ The asset figure is not added to the enterprise value. Adding it would count the
 
 ## The plan
 
-The operating order is 36 months, on the plan page, with the workbook at `site/public/memory-lane-36-month.xlsx`. It uses the $5,000 average and the 9-month end of the hard-money window. A 6-month payoff would cost $137,200 of interest instead of $205,800. A booth is commissioned in the month it is placed.
+The operating order is 36 months, on the plan page. This markdown is an earlier draft. The site and the PDFs are the offer. The workbook is not part of the offer. It uses the $5,000 average and the 9-month end of the hard-money window. A 6-month payoff would cost $137,200 of interest instead of $205,800. A booth is commissioned in the month it is placed.
 
 1. **Months 1–6.** Place the first 30, five a month, on approved sites. Two cities are standing by month 6. Gross $645,000. Commission $43,537.50. EBITDA $361,837.50. Interest $12,250, of which Dreamstate’s share is $2,450. Notes drawn here pay off during the build.
 2. **Months 7–24.** Place the remaining 166. All 11 cities are standing before the exit year. Gross $11,085,000. Commission $748,237.50. EBITDA $6,335,137.50. Dreamstate pays $279,150 from commission, principal and interest together. The company pays $992,000 of principal. Interest in the phase is $155,750.
@@ -350,7 +350,7 @@ Hard money is the same 14% interest-only note, paid off nine months after each p
 
 Together is what is left after the venue share, machine maintenance, the city allowance, the install, the full interest, and the full principal. Company keeps and Dreamstate keeps add up to it. Over 36 months the commission is $1,274,301. $433,160 of it pays Dreamstate’s share of the notes, the same loan as the $5,000 plan. $841,141 remains, before any salesperson or broker. EBITDA over the 36 months is $10,643,709, and that figure still leaves the install and the loan out.
 
-No month goes negative for either side. Month 1 is the thinnest: 9 booths earning, 5 just installed, company $17,115.17, Dreamstate $2,299.83, together $19,415. The first balloon is month 9, and both sides still keep cash. Commission already earned covers Dreamstate’s share in every month. Once 200 booths are earning and the last note is paid, months 33 through 36 each leave the company $450,300 and Dreamstate $53,700, $504,000 together. The month-by-month rows are on the plan page, in `site/public/memory-lane-low-end.pdf`, and on the Low end sheet of the workbook.
+No month goes negative for either side. Month 1 is the thinnest: 9 booths earning, 5 just installed, company $17,115.17, Dreamstate $2,299.83, together $19,415. The first balloon is month 9, and both sides still keep cash. Commission already earned covers Dreamstate’s share in every month. Once 200 booths are earning and the last note is paid, months 33 through 36 each leave the company $450,300 and Dreamstate $53,700, $504,000 together. The month-by-month rows are on the plan page. This markdown is an earlier draft and is not the offer.
 
 Dreamstate’s milestones are the CSO role, the right to install 200 booths, and bringing the booth count up to 200. The 4 already on the ground are not part of those 200. The signature comes before any introduction. The first 30 new machines are in or declined by month 6. The company pays the notes. 200 booths and 11 cities are the mark at month 24. A monthly invoice is due within 15 days. A show is priced before any event crew is booked. The sale is at month 36.
 

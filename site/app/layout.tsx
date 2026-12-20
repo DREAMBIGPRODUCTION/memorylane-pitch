@@ -14,11 +14,35 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
+const title = "Memory Lane — Partnership for the Exit";
+const description =
+  "A confidential proposal from Dreamstate Ventures Inc. to partner with Memory Lane: 20% equity, about 200 photo booths, and a sale at the end of year 3.";
+
 export const metadata: Metadata = {
-  title: "Memory Lane — Partnership for the Exit",
-  description:
-    "A confidential proposal from Dreamstate Ventures Inc. to partner with Memory Lane: 20% equity, about 200 photo booths, and a sale at the end of year 3.",
+  metadataBase: new URL("https://memorylanestrategist.vercel.app"),
+  title,
+  description,
   robots: { index: false, follow: false },
+  openGraph: {
+    title,
+    description,
+    siteName: "Dreamstate Ventures",
+    type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Memory Lane. Partnership for the exit.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

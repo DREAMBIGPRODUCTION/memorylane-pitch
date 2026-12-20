@@ -24,6 +24,21 @@ export type ShowInput = {
   outsideIncome: number;
 };
 
+/** The sample show on the events sheet. The calculator opens on these figures. */
+export const SAMPLE_SHOW: ShowInput = {
+  booths: 2,
+  days: 3,
+  loadInHours: 8,
+  loadOutHours: 4,
+  laborRate: 50,
+  truckDays: 2,
+  truckDayRate: 200,
+  rentalFee: 8_000,
+  grant: 2_000,
+  sessionsPerBoothPerDay: 40,
+  outsideIncome: 15_000,
+};
+
 export type ShowResult = {
   booths: number;
   days: number;

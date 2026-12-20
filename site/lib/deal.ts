@@ -545,6 +545,8 @@ export type YearThree = {
   maintenance: number;
   overhead: number;
   pool: number;
+  /** Booths this agreement commissions. The original four are outside it. */
+  commissionedBooths: number;
   commissionRate: number;
   commission: number;
   /** Management fee for the exit year. On top of commission. */
@@ -576,7 +578,8 @@ export type YearThree = {
 
 /**
  * Exit-year run rate: 200 booths in place for the year being valued.
- * Each machine is commissioned on its own monthly net. Monthly gross picks the rate.
+ * The original four keep operating for the company and are outside this agreement, so they are not commissioned.
+ * Each placed machine is commissioned on its own monthly net. Monthly gross picks the rate.
  * City overhead and the management fee come off EBITDA, not off that net.
  * EBITDA here is after venue share, maintenance, monthly commission, the city allowance, and the fee.
  * The travel reserve is in the loan, not in this year's EBITDA. The multiple is a planning factor, not an offer.
@@ -603,8 +606,9 @@ export function yearThree(input: {
   const machine = settleMachine(
     Array.from({ length: 12 }, () => ({ gross: monthlyGrossEach, net: monthlyNet })),
   );
+  const commissionedBooths = Math.max(0, booths - EXISTING_BOOTHS);
   const pool = machine.net * booths;
-  const commission = machine.fee * booths;
+  const commission = machine.fee * commissionedBooths;
   const steadyPreFee = pool / 12 - commission / 12 - overhead / 12;
   const managementFee =
     (steadyPreFee > MANAGEMENT_FEE_TRIGGER ? MANAGEMENT_FEE_STEP : MANAGEMENT_FEE) * 12;
@@ -631,6 +635,7 @@ export function yearThree(input: {
     maintenance: maintenanceEach * booths,
     overhead,
     pool,
+    commissionedBooths,
     commissionRate: machine.months[0]?.rate ?? machine.rate,
     commission,
     managementFee,

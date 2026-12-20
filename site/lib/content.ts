@@ -1,3 +1,8 @@
+import { EQUITY_SHARE, EXISTING_BOOTHS, percent } from "@/lib/deal";
+
+/** Commission stays with Phil. Equity includes the four. Relocation stays open. */
+export const EXISTING_BOOTH_RULE = `The ${EXISTING_BOOTHS} booths already on the ground are outside this agreement. I did not place them, so the commission on them stays with you. They remain in the company, and the ${percent(EQUITY_SHARE)} covers the whole company, including those ${EXISTING_BOOTHS}. They stay open to relocation if they are underperforming or resources are constrained and a better plan is ready, subject to the cancellation terms of their venue contracts.`;
+
 export const nav = [
   { id: "offer", n: "01", label: "Offer" },
   { id: "booth", n: "02", label: "Booth" },
@@ -69,11 +74,11 @@ export const terms: readonly { label: string; body: string }[] = [
   },
   {
     label: "Aim",
-    body: "Build Memory Lane to about 200 self-service photo booths, then sell the company. Dreamstate is the operating partner on that path.",
+    body: "Build Memory Lane to about 200 self-service photo booths, then sell the company. I am the operating partner on that path.",
   },
   {
-    label: "What Dreamstate does",
-    body: "Logistics. Manufacturing and custom experiences when a room needs more than the standard booth. City management for booths that stay. A temporary photobooth install splits its profit 50/50. Anything in that contract that is not the booth is Dreamstate's income. An outside broker is paid 8% of that machine's gross, off the top, as the booth collects. That 8% is not taken from Dreamstate's commission.",
+    label: "What I do",
+    body: "Logistics. Manufacturing and custom experiences when a room needs more than the standard booth. City management for booths that stay. A temporary photobooth install splits its profit 50/50. Anything in that contract that is not the booth is my income. An outside broker is paid 8% of that machine's gross, off the top, as the booth collects. That 8% is not taken from my commission.",
   },
   {
     label: "The booth",
@@ -81,7 +86,7 @@ export const terms: readonly { label: string; body: string }[] = [
   },
   {
     label: "Rate",
-    body: "Monthly gross sets the rate. The rate is paid on that machine's net: the company's share minus that machine's expenses, plus any carry. Gross under $6,000 pays 15% on up to $4,000 of the net, and the rest carries. Carry does not raise the rate. Gross from $6,000 until $12,000 pays 20% on the whole net. Gross of $12,000 or more pays 30% on the whole net. Once the year's gross reaches $72,000, which is $6,000 × 12, later months hold 20%.",
+    body: "Monthly gross sets the rate. The rate is paid on that machine's net: the company's share minus that machine's expenses, plus any carry. Gross under $6,000 pays 15% on up to $4,000 of the net, and the rest carries. Carry does not raise the rate. Gross from $6,000 until $12,000 pays 20% on the whole net. Gross of $12,000 or more pays 30% on the whole net. Once the year's gross reaches $72,000, which is $6,000 × 12, later months hold 20%, unless that month is itself at $12,000 or more. A month at the 30% line stays at 30%.",
   },
   {
     label: "Location split",
@@ -97,35 +102,35 @@ export const terms: readonly { label: string; body: string }[] = [
   },
   {
     label: "Follow-through",
-    body: "A Memory Lane photobooth booking you make with someone Dreamstate introduced, within 12 months, is still commissioned. Real estate development and event production Dreamstate does on its own account are not.",
+    body: "A Memory Lane photobooth booking you make with someone I introduced, within 12 months, is still commissioned. Real estate development and event production I do on my own account are not.",
   },
   {
     label: "Pay",
-    body: "Paid every month, within 15 days of the month's collection. Dollars over the open bracket are paid with the following month. Earlier months are not rewritten.",
+    body: "Paid every month, within 15 days of the month's collection. While the rate is 15%, dollars over $4,000 of net are paid with the following month. Earlier months are not rewritten.",
   },
   {
     label: "Outside broker",
-    body: "A room an outside broker opens splits 75% to the company, 17% to the venue, and 8% to that broker. The 8% comes off gross as the money is collected, so the company does not carry a commission balance for that broker. Direct rooms Dreamstate opens stay 80% company and 20% venue. The broker is not also paid from Dreamstate's commission. Nothing is paid for recruiting another broker, and there is no fee to take part.",
+    body: "A room an outside broker opens splits 75% to the company, 17% to the venue, and 8% to that broker. The 8% comes off gross as the money is collected, so the company does not carry a commission balance for that broker. Direct rooms I open stay 80% company and 20% venue. The broker is not also paid from my commission. Nothing is paid for recruiting another broker, and there is no fee to take part.",
   },
   {
     label: "Management fee",
-    body: "From month 6, Dreamstate is paid $12,500 a month on top of commission. Once company cash, before the fee, has stayed above $200,000 for three months, the fee steps to $18,000 a month and stays there. It is paid to Dreamstate Ventures on the commission invoice. It does not come out of commission, and it does not buy more equity.",
+    body: "From month 6, I am paid $12,500 a month on top of commission. Once company cash, before the fee, has stayed above $200,000 for three months, the fee steps to $18,000 a month and stays there. It is paid to Dreamstate Ventures Inc. on the commission invoice. It does not come out of commission, and it does not buy more equity.",
   },
   {
     label: "Events",
-    body: "An install that does not stay in the room, and that provides a Memory Lane photobooth, is priced per show. Profit splits 50% to Dreamstate and 50% to the company. Profit is the surplus after labor, the truck, prints, and card fees. Guest payments still pay the venue 20%. A show with no surplus pays no event share, and the loss stays with the company. This is not the monthly 15/20/30, and it is not in the year-3 evaluation.",
+    body: "An install that does not stay in the room, and that provides a Memory Lane photobooth, is priced per show. Profit splits 50% to me and 50% to the company. Profit is the surplus after labor, the truck, prints, and card fees. Guest payments still pay the venue 20%. A show with no surplus pays no event share, and the loss stays with the company. This is not the monthly 15/20/30, and it is not in the year-3 evaluation.",
   },
   {
     label: "Outside the booth",
-    body: "Income in the same contract that is not providing the photobooth belongs to Dreamstate alone. That includes event production and any other line on the contract. The company does not take a share of it. It is not revenue of Memory Lane, and it is not an asset in the sale.",
+    body: "Income in the same contract that is not providing the photobooth belongs to me alone. That includes event production and any other line on the contract. The company does not take a share of it. It is not revenue of Memory Lane, and it is not an asset in the sale.",
   },
   {
     label: "Independent work",
-    body: "Dreamstate reserves the right to do business on its own account, outside Memory Lane and not affiliated with it, with clients of the company and with clients introduced under this agreement. The reserved work is real estate development and event production. It is not a placement and it is not commissioned. Memory Lane does not share that income, and it is not part of the company being sold. Using the Memory Lane name on that work takes a separate written yes.",
+    body: "I reserve the right to do business on my own account, outside Memory Lane and not affiliated with it, with clients of the company and with clients introduced under this agreement. The reserved work is real estate development and event production. It is not a placement and it is not commissioned. Memory Lane does not share that income, and it is not part of the company being sold. Using the Memory Lane name on that work takes a separate written yes.",
   },
   {
     label: "First capital",
-    body: "About $300,000 of machines for 30 more booths, about $10,000 a booth, plus $24,000 of travel, $4,000 a month for the six months those booths go in. The travel is drawn with those notes. Memory Lane owns the machines. Dreamstate is not paid out of that capital. The company pays the machines, the travel, and the interest. Commission is not used.",
+    body: "About $300,000 of machines for 30 more booths, about $10,000 a booth, plus $24,000 of travel, $4,000 a month for the six months those booths go in. The travel is drawn with those notes. Memory Lane owns the machines. I am not paid out of that capital. The company pays the machines, the travel, and the interest. Commission is not used.",
   },
   {
     label: "The loan",
@@ -133,15 +138,19 @@ export const terms: readonly { label: string; body: string }[] = [
   },
   {
     label: "Financing and the books",
-    body: "Memory Lane follows Dreamstate's direction in securing reasonable financing, according to the rate of growth and the ability to scale. Memory Lane furnishes the current finances of the company, keeps accurate accounting, maintains the relationship with the manufacturer, keeps the software and the tracking, and carries out the software and backend requests required to create scalable systems. Those duties stay with Memory Lane. They do not move the notes onto commission, and they do not sell equity.",
+    body: "Memory Lane follows my direction in securing reasonable financing, according to the rate of growth and the ability to scale. Memory Lane furnishes the current finances of the company, keeps accurate accounting, maintains the relationship with the manufacturer, keeps the software and the tracking, and carries out the software and backend requests required to create scalable systems. Those duties stay with Memory Lane. They do not move the notes onto commission, and they do not sell equity.",
   },
   {
     label: "Role",
-    body: "Dreamstate comes in as Creative Strategist Officer (CSO). Dreamstate will bring the booth count up to 200. Dreamstate has the right to install 200 booths. The 4 booths already on the ground are not part of those 200. The company cannot reassign that right. Other partners may work placements of their own. Those are additional, and they do not replace the 200 Dreamstate has the right to install.",
+    body: "I come in as Creative Strategist Officer (CSO). I will bring the booth count up to 200. I have the right to install 200 booths. The 4 booths already on the ground are not part of those 200. The company cannot reassign that right. Other partners may work placements of their own. Those are additional, and they do not replace the 200 I have the right to install.",
+  },
+  {
+    label: "Booths already on the ground",
+    body: EXISTING_BOOTH_RULE,
   },
   {
     label: "Equity",
-    body: "Dreamstate Ventures holds 20% of the company. Memory Lane holders hold 80%. That stake is not sold to fund booths. The company pays the notes. That payment does not change the 20%. Commission during the hold is separate from that 20%.",
+    body: "Dreamstate Ventures Inc. holds 20% of the whole company, including the 4 booths already on the ground. Memory Lane holders hold 80%. That stake is not sold to fund booths. The company pays the notes. That payment does not change the 20%. Commission during the hold is separate from that 20%.",
   },
   {
     label: "The sale",
@@ -149,6 +158,6 @@ export const terms: readonly { label: string; body: string }[] = [
   },
   {
     label: "Outside this draft",
-    body: "Sites you decline. A retainer before month 6. A fee to join, or a payment for recruiting a broker. A fee when a placement brings in nothing. Commission after the sale, unless the agreement says it continues.",
+    body: "The crews on the booths already on the ground. Sites you decline. A retainer before month 6. A fee to join, or a payment for recruiting a broker. A fee when a placement brings in nothing. Commission after the sale, unless the agreement says it continues.",
   },
 ];

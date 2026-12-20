@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { EXISTING_BOOTH_RULE } from "@/lib/content";
 import { buildPlan, type PhaseRollup } from "@/lib/plan";
-import { showEconomics } from "@/lib/events";
+import { SAMPLE_SHOW, showEconomics } from "@/lib/events";
 import {
   BROKER_SHARE,
   BROKER_VENUE_SHARE,
@@ -67,19 +68,7 @@ const PACES = [
   ["High", PACE_HIGH],
 ] as const;
 
-const SHOW = {
-  booths: 2,
-  days: 3,
-  loadInHours: 8,
-  loadOutHours: 4,
-  laborRate: 50,
-  truckDays: 2,
-  truckDayRate: 200,
-  rentalFee: 8_000,
-  grant: 2_000,
-  sessionsPerBoothPerDay: 40,
-  outsideIncome: 15_000,
-} as const;
+const SHOW = SAMPLE_SHOW;
 
 export function SheetFrame({
   id,
@@ -137,18 +126,19 @@ function Stack({
   groups: { name: string; rows: readonly (readonly [string, string])[] }[];
 }) {
   return (
+    <div className="sheet-scroll" tabIndex={0}>
     <table className="sheet-table">
       <caption>{caption}</caption>
       <thead>
         <tr>
-          <th>Item</th>
-          <th>Figure</th>
+          <th scope="col">Item</th>
+          <th scope="col">Figure</th>
         </tr>
       </thead>
       {groups.map((group) => (
         <tbody key={group.name}>
           <tr className="group">
-            <th colSpan={2}>{group.name}</th>
+            <th colSpan={2} scope="colgroup">{group.name}</th>
           </tr>
           {group.rows.map(([item, figure]) => (
             <tr key={`${group.name}-${item}`}>
@@ -159,6 +149,7 @@ function Stack({
         </tbody>
       ))}
     </table>
+    </div>
   );
 }
 
@@ -176,12 +167,13 @@ function Grid({
   markAt?: number;
 }) {
   return (
+    <div className="sheet-scroll" tabIndex={0}>
     <table className="sheet-table">
       <caption>{caption}</caption>
       <thead>
         <tr>
           {columns.map((column) => (
-            <th key={column}>{column}</th>
+            <th key={column} scope="col">{column}</th>
           ))}
         </tr>
       </thead>
@@ -198,6 +190,7 @@ function Grid({
         ))}
       </tbody>
     </table>
+    </div>
   );
 }
 
@@ -211,7 +204,7 @@ function DealSheet() {
           {
             name: "Equity",
             rows: [
-              ["Dreamstate", percent(EQUITY_SHARE)],
+              ["Dreamstate Ventures Inc.", percent(EQUITY_SHARE)],
               ["Memory Lane holders", percent(1 - EQUITY_SHARE)],
             ],
           },
@@ -233,7 +226,7 @@ function DealSheet() {
                 `${percent(0.2)} of the whole net`,
               ],
               [`${money(RATE_LINE_HIGH)} or more`, `${percent(0.3)} of the whole net`],
-              [`Year gross above ${money(RATE_YEAR_20)}`, `${percent(0.2)} holds`],
+              [`Year gross above ${money(RATE_YEAR_20)}`, `${percent(0.2)} holds, unless that month is at 30%`],
             ],
           },
           {
@@ -249,7 +242,7 @@ function DealSheet() {
             rows: [
               ["Profit", `${percent(EVENT_PROFIT_SHARE)} / ${percent(1 - EVENT_PROFIT_SHARE)}`],
               ["No surplus", "Loss stays with the company"],
-              ["Not the booth", `${percent(1)} Dreamstate`],
+              ["Not the booth", "Mine"],
             ],
           },
         ]}
@@ -261,6 +254,9 @@ function DealSheet() {
             name: "Network",
             rows: [
               ["Booths today", String(EXISTING_BOOTHS)],
+              ["Commission on the 4", "Stays with Phil. I did not place them."],
+              ["In the equity", "The 20% covers the whole company, including the 4."],
+              ["Relocation", "Open if they underperform or resources are tight, subject to the venue contract."],
               ["Booths at the sale", String(EXIT_BOOTHS)],
               ["Cities", String(CITY_COUNT)],
               ["City allowance", `${money(CITY_OVERHEAD)} / city / month`],
@@ -490,12 +486,15 @@ const PLAN_COLUMNS = [
   "Travel",
   "EBITDA",
   "Company cash",
-  "Dreamstate cash",
+  "My cash",
 ] as const;
 
 function PlanSheet() {
   return (
     <>
+      <p className="fine">
+        {EXISTING_BOOTH_RULE} Gross includes those booths. The commission column does not.
+      </p>
       <Grid caption={`${money(EVAL_MONTH)} a booth`} columns={PLAN_COLUMNS} rows={phaseTable(EVAL_MONTH)} />
       <Grid caption={`${money(PACE_BASE)} a booth`} columns={PLAN_COLUMNS} rows={phaseTable(PACE_BASE)} />
     </>
@@ -523,7 +522,7 @@ function YearSheet() {
   return (
     <>
       <Grid
-        caption={`${EXIT_BOOTHS} booths, one year, ${MULTIPLE_BASE}×`}
+        caption={`${EXIT_BOOTHS} operating, ${EXIT_BOOTHS - EXISTING_BOOTHS} commissioned, ${MULTIPLE_BASE}×`}
         columns={[
           "Pace",
           "Gross / booth / month",
@@ -534,7 +533,7 @@ function YearSheet() {
           "City allowance",
           "EBITDA",
           `${MULTIPLE_BASE}×`,
-          `Dreamstate ${percent(EQUITY_SHARE)}`,
+          `I hold ${percent(EQUITY_SHARE)}`,
           `Holders ${percent(1 - EQUITY_SHARE)}`,
         ]}
         mark="Average"
@@ -573,14 +572,14 @@ function EventsSheet() {
           {
             name: "Profit after labor, truck, prints, cards",
             rows: [
-              ["Dreamstate", percent(EVENT_PROFIT_SHARE)],
+              ["I keep", percent(EVENT_PROFIT_SHARE)],
               ["Company", percent(1 - EVENT_PROFIT_SHARE)],
               ["No surplus", "Loss stays with the company"],
             ],
           },
           {
             name: "Same contract",
-            rows: [["Not the booth", `${percent(1)} Dreamstate`]],
+            rows: [["Not the booth", "Mine"]],
           },
         ]}
       />
@@ -613,7 +612,7 @@ function EventsSheet() {
             ["Truck", money(show.truck)],
             ["Prints and cards", money(show.prints + show.cards)],
             ["Surplus", money(show.surplus)],
-            ["Dreamstate half", money(show.dreamstateProfit)],
+            ["My half", money(show.dreamstateProfit)],
             ["Company half", money(show.companyProfit)],
             ["Outside the booth", money(show.outsideIncome)],
           ]}

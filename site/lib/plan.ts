@@ -134,7 +134,7 @@ function phaseOf(month: number): PhaseId {
 }
 
 /**
- * Commission for one machine earning from `installMonth` onward (0 means already on the ground).
+ * Commission for one machine placed in `installMonth`. The booths already on the ground are not passed in.
  * Monthly gross picks the rate. The rate is paid on that month's net. Brackets reset each plan year:
  * months 1–12, 13–24, and 25–36.
  */
@@ -165,9 +165,7 @@ export function buildPlan(monthlyGross = EVAL_MONTH): { months: PlanMonth[]; pha
   const grossEach = Number.isFinite(monthlyGross) ? Math.max(0, monthlyGross) : 0;
   const placed = placements();
   const maintEach = maintenanceMonth(grossEach).total;
-  const cohorts: { installMonth: number; count: number; fees: number[] }[] = [
-    { installMonth: 0, count: EXISTING_BOOTHS, fees: commissionByMonth(0, grossEach) },
-  ];
+  const cohorts: { installMonth: number; count: number; fees: number[] }[] = [];
   placed.forEach((count, index) => {
     if (count > 0) {
       cohorts.push({

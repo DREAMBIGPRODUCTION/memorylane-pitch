@@ -4,7 +4,7 @@ import { EventsPage } from "@/components/events";
 export const metadata: Metadata = {
   title: "Memory Lane — Event teams",
   description:
-    "Festivals, popups, and events priced per show. Profit on a temporary photobooth splits in half. Contract income that is not the booth stays with Dreamstate.",
+    "Festivals, popups, and events priced per show. Profit on a temporary photobooth splits in half. Contract income that is not the booth stays with me.",
   robots: { index: false, follow: false },
 };
 

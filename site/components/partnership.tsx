@@ -1,5 +1,5 @@
 import { CommissionLab } from "@/components/labs";
-import { terms } from "@/lib/content";
+import { EXISTING_BOOTH_RULE, terms } from "@/lib/content";
 import {
   BRAND,
   COMPANY_SHARE,
@@ -116,11 +116,11 @@ export function Work() {
           <span>03</span>
           <span className="acc">The work</span>
         </p>
-        <h2>What {PARTNER} takes on.</h2>
+        <h2>What I take on.</h2>
         <p className="deck">
-          The booth runs itself once it is placed. Dreamstate builds the system around it:
-          getting booths to rooms, making a custom one when the standard booth is not enough, and
-          staffing the cities that hold them.
+          The booth runs itself once it is placed. I build the system around it: getting booths to
+          rooms, making a custom one when the standard booth is not enough, and staffing the cities
+          that hold them.
         </p>
         <p className="deck">
           The background is technical production for events and festivals, and producing events in
@@ -152,11 +152,11 @@ export function Work() {
             <p>
               A temporary photobooth install splits its profit {percent(EVENT_PROFIT_SHARE)} /{" "}
               {percent(1 - EVENT_PROFIT_SHARE)}. Anything in that contract that is not the booth is
-              Dreamstate&apos;s income.
+              my income.
             </p>
             <p>
-              Dreamstate also reserves the right to do real estate development and event
-              production for these clients on its own account, outside {BRAND}. The show math is
+              I also reserve the right to do real estate development and event production for these
+              clients on my own account, outside {BRAND}. The show math is
               on the events page.{" "}
               <a className="text-link" href="/events">
                 Price a show.
@@ -199,15 +199,14 @@ export function Gate() {
         </p>
         <h2>No names until the contract is signed.</h2>
         <p className="deck">
-          This is the point of the meeting. The book stays closed until the commission agreement
-          is signed.
+          This is the point of the meeting. The book stays closed until the agreement is signed.
         </p>
         <div className="steps">
           <article className="step">
             <p className="kicker">01</p>
             <h3>Agree the rates</h3>
             <p>
-              The monthly 10, 20, and 30 schedule, on each machine&apos;s net, and the{" "}
+              The monthly 15, 20, and 30 schedule, on each machine&apos;s net, and the{" "}
               {percent(EQUITY_SHARE)} equity. We do not skip the signature.
             </p>
           </article>
@@ -228,8 +227,8 @@ export function Gate() {
         <div className="callout">
           <strong>After we sign, a location or person I introduced stays commissioned.</strong>
           <p>
-            That includes a booking you make with them later, without me in the room, during the
-            12 months after the introduction.
+            That includes a booking you make with them later, without me in the room, during the 12
+            months after the introduction.
           </p>
         </div>
       </div>
@@ -283,7 +282,7 @@ export function Rates() {
               <h3>The month&apos;s gross reaches {money(RATE_LINE_HIGH)}</h3>
               <p>
                 That month is paid at 30% on the whole net, including carry. A later smaller month
-                does not stay at 30%.
+                does not stay at 30%. The year hold at 20% does not pull this month down.
               </p>
             </div>
           </article>
@@ -343,21 +342,21 @@ function BrokerTable() {
   }));
 
   return (
-    <div className="ledger-wrap">
+    <div className="ledger-wrap" tabIndex={0}>
       <table className="ledger wide">
         <caption className="sr-only">
           One broker-opened machine for a year at four monthly gross figures
         </caption>
         <thead>
           <tr>
-            <th>Pace</th>
-            <th>Year gross</th>
-            <th>Broker {percent(BROKER_SHARE)}</th>
-            <th>Venue {percent(BROKER_VENUE_SHARE)}</th>
-            <th>Company {percent(BROKER_COMPANY_SHARE)}</th>
-            <th>Commission</th>
-            <th>Company keeps</th>
-            <th>Direct room keeps</th>
+            <th scope="col">Pace</th>
+            <th scope="col">Year gross</th>
+            <th scope="col">Broker {percent(BROKER_SHARE)}</th>
+            <th scope="col">Venue {percent(BROKER_VENUE_SHARE)}</th>
+            <th scope="col">Company {percent(BROKER_COMPANY_SHARE)}</th>
+            <th scope="col">Commission</th>
+            <th scope="col">Company keeps</th>
+            <th scope="col">Direct room keeps</th>
           </tr>
         </thead>
         <tbody>
@@ -406,22 +405,22 @@ export function Dollars() {
           machine&apos;s net. Monthly gross sets the rate. 20% starts when gross reaches{" "}
           {money(RATE_LINE_20)}. 30% starts when gross reaches {money(RATE_LINE_HIGH)}.
         </p>
-        <div className="ledger-wrap">
+        <div className="ledger-wrap" tabIndex={0}>
           <table className="ledger wide">
             <caption className="sr-only">
               One machine for a year at the base, mid, and high monthly gross
             </caption>
             <thead>
               <tr>
-                <th>Pace</th>
-                <th>Per month</th>
-                <th>Year gross</th>
-                <th>Venue {percent(VENUE_SHARE)}</th>
-                <th>Company {percent(COMPANY_SHARE)}</th>
-                <th>Maintenance</th>
-                <th>Machine net</th>
-                <th>Commission</th>
-                <th>Company keeps</th>
+                <th scope="col">Pace</th>
+                <th scope="col">Per month</th>
+                <th scope="col">Year gross</th>
+                <th scope="col">Venue {percent(VENUE_SHARE)}</th>
+                <th scope="col">Company {percent(COMPANY_SHARE)}</th>
+                <th scope="col">Maintenance</th>
+                <th scope="col">Machine net</th>
+                <th scope="col">Commission</th>
+                <th scope="col">Company keeps</th>
               </tr>
             </thead>
             <tbody>
@@ -469,7 +468,7 @@ export function Path() {
     ["The team installs", "The booth goes in. It starts bringing money in."],
     [
       "I invoice the month",
-      "Due 15 days after the month's collection. Dollars over the open bracket are on the next month's invoice.",
+      `Due 15 days after the month's collection. While the rate is ${percent(RATE_LOW)}, dollars over ${money(RATE_LINE_LOW)} of net are on the next month's invoice.`,
     ],
   ];
 
@@ -497,13 +496,10 @@ export function Path() {
             <p className="kicker">You still decide</p>
             <h3>Nothing is installed on a site you have not approved.</h3>
             <p>
-              Your current locations and your current crews are outside this agreement. I will
-              bring the booth count up to {EXIT_BOOTHS}. I have the right to install {EXIT_BOOTHS}{" "}
-              booths. The {EXISTING_BOOTHS} already on the ground are not part of those{" "}
-              {EXIT_BOOTHS}. The company cannot reassign that right. The commission covers the
-              placements I install and the teams I build
-              for the booths that stay. Monthly gross sets the rate. The rate is paid on that
-              machine&apos;s net.
+              {EXISTING_BOOTH_RULE} Your current locations and your current crews are outside this
+              agreement too. Commission covers the placements I install and the teams I build for
+              the booths that stay. The install right is in the offer. Monthly gross sets the rate.
+              The rate is paid on that machine&apos;s net.
               An outside broker is paid {percent(BROKER_SHARE)} of gross on the rooms that broker
               opens, and is not paid again from this commission.
             </p>

@@ -82,11 +82,17 @@ export function YearThreeSection() {
         <h2>What the company is worth at the sale.</h2>
         <p className="deck">
           Two different 80/20 splits. At a location, the company keeps {percent(COMPANY_SHARE)}{" "}
-          and the venue keeps {percent(VENUE_SHARE)}. At the company, {percent(EQUITY_SHARE)} is
-          Dreamstate and {percent(1 - EQUITY_SHARE)} stays with Memory Lane holders. Commission
-          is paid monthly on each machine&apos;s net revenue. It runs during the hold, and this
-          model ends it at the sale. That commission is Dreamstate&apos;s revenue during the
-          hold. The equity below is the sale, and it is separate. The month-by-month projection
+          and the venue keeps {percent(VENUE_SHARE)}. At the company, I hold{" "}
+          {percent(EQUITY_SHARE)} and {percent(1 - EQUITY_SHARE)} stays with Memory Lane holders.
+          Commission is paid monthly on each placed machine&apos;s net. It runs during the hold,
+          and this model ends it at the sale. The {EXISTING_BOOTHS} booths already on the ground
+          stay in the company totals. I did not place them, so the commission on them stays with
+          you. My {percent(EQUITY_SHARE)} covers the whole company, including those{" "}
+          {EXISTING_BOOTHS}. They stay open to relocation if they are underperforming or resources
+          are constrained and a better plan is ready, subject to the cancellation terms of their
+          venue contracts. Commission on the machines I place is my revenue during the hold. The
+          equity below is the sale, and it is separate. The month-by-month
+          projection
           of the commission is on the <a className="text-link" href="/plan#commission">plan</a>.
         </p>
         <p className="deck">
@@ -99,7 +105,7 @@ export function YearThreeSection() {
         <div className="year3">
           <div className="lab-top">
             <div>
-              <p className="readout-label">Dreamstate {percent(EQUITY_SHARE)} of the equity</p>
+              <p className="readout-label">I hold {percent(EQUITY_SHARE)} of the equity</p>
               <p className="readout-keep">{money(view.dreamstate)}</p>
             </div>
             <div className="readout-grid">
@@ -214,7 +220,7 @@ export function YearThreeSection() {
               <dd>{money(view.equityValue)}</dd>
             </div>
             <div className="is-result">
-              <dt>Dreamstate {percent(EQUITY_SHARE)}</dt>
+              <dt>I hold {percent(EQUITY_SHARE)}</dt>
               <dd>{money(view.dreamstate)}</dd>
             </div>
             <div>
@@ -228,19 +234,19 @@ export function YearThreeSection() {
             The company evaluation is the {money(EVAL_MONTH)} average. Base, mid, and high are
             the other monthly gross figures.
           </p>
-          <div className="ledger-wrap">
+          <div className="ledger-wrap" tabIndex={0}>
             <table className="ledger wide">
               <caption className="sr-only">
                 Exit-year value at the selected EBITDA factor for four monthly paces
               </caption>
               <thead>
                 <tr>
-                  <th>Pace</th>
-                  <th>Gross</th>
-                  <th>EBITDA</th>
-                  <th>Enterprise value</th>
-                  <th>Equity</th>
-                  <th>Dreamstate {percent(EQUITY_SHARE)}</th>
+                  <th scope="col">Pace</th>
+                  <th scope="col">Gross</th>
+                  <th scope="col">EBITDA</th>
+                  <th scope="col">Enterprise value</th>
+                  <th scope="col">Equity</th>
+                  <th scope="col">I hold {percent(EQUITY_SHARE)}</th>
                 </tr>
               </thead>
               <tbody>
@@ -262,18 +268,18 @@ export function YearThreeSection() {
           </div>
 
           <h3 className="subhead">The same EBITDA at 3×, 4×, and 5×</h3>
-          <div className="ledger-wrap">
+          <div className="ledger-wrap" tabIndex={0}>
             <table className="ledger wide">
               <caption className="sr-only">
                 Enterprise value and equity at three EBITDA factors
               </caption>
               <thead>
                 <tr>
-                  <th>Factor</th>
-                  <th>Enterprise value</th>
-                  <th>Equity after the loan</th>
-                  <th>Dreamstate {percent(EQUITY_SHARE)}</th>
-                  <th>Memory Lane {percent(1 - EQUITY_SHARE)}</th>
+                  <th scope="col">Factor</th>
+                  <th scope="col">Enterprise value</th>
+                  <th scope="col">Equity after the loan</th>
+                  <th scope="col">I hold {percent(EQUITY_SHARE)}</th>
+                  <th scope="col">Memory Lane {percent(1 - EQUITY_SHARE)}</th>
                 </tr>
               </thead>
               <tbody>
@@ -466,13 +472,13 @@ export function YearThreeSection() {
             planning band.
           </p>
           <p className="fine">
-            During the three years, commission reduces what the company retains, and Dreamstate
-            also owns {percent(EQUITY_SHARE)} of the equity at the sale. The company pays the
+            During the three years, commission reduces what the company retains, and I also hold{" "}
+            {percent(EQUITY_SHARE)} of the equity at the sale. The company pays the
             notes, including the travel reserve. That payment does not come out of commission.
             The management fee is on top of the commission. An
             outside broker is paid 8% of gross on the rooms that broker opens, which is not in
             this direct-room valuation. A temporary photobooth install splits its profit 50/50 and
-            is not in these figures. Income that is not the booth is Dreamstate&apos;s alone.
+            is not in these figures. Income that is not the booth is mine alone.
             EBITDA above
             is what a buyer would see if commission and the management fee end at the sale. If
             either continues, the buyer&apos;s EBITDA is lower by that amount, and the same factor

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FleetLab } from "@/components/labs";
-import { cities } from "@/lib/content";
+import { EXISTING_BOOTH_RULE, cities } from "@/lib/content";
 import {
   BRAND,
   CAPITAL,
@@ -73,12 +73,9 @@ export function Raise() {
             draws add {money(TRAVEL_BUILD_MONTH)} a month of travel, {money(TRAVEL_ON_BUILD)} in
             all. The loan is hard money at{" "}
             {percent(LOAN_RATE)}, paid off in {HARD_MONEY_MONTHS_SHORT} to {HARD_MONEY_MONTHS_LONG}{" "}
-            months, and it does not take equity. {PARTNER} is not paid that capital, and holds{" "}
-            {percent(EQUITY_SHARE)}. {PARTNER} will bring the booth count up to {EXIT_BOOTHS}, and
-            the company is sold at the end of year {HOLD_YEARS}. {PARTNER} has the right to install{" "}
-            {EXIT_BOOTHS} booths. The {EXISTING_BOOTHS} already on the ground are not part of those{" "}
-            {EXIT_BOOTHS}. The company cannot reassign that right. Other partners may add placements
-            of their own. Those do not replace the {EXIT_BOOTHS} {PARTNER} has the right to install.
+            months, and it does not take equity. I am not paid that capital, and I hold{" "}
+            {percent(EQUITY_SHARE)}. The install right is in the offer. {EXISTING_BOOTH_RULE} The
+            company is sold at the end of year {HOLD_YEARS}.
           </p>
           <div className="ask-grid">
             <p className="ask-stat">
@@ -140,17 +137,17 @@ export function Raise() {
             {money(FLOOR_LOW)} to {money(FLOOR_HIGH)}. The company evaluation in the year-3
             section uses an average of {money(EVAL_MONTH)} a month per booth.
           </p>
-          <div className="ledger-wrap">
+          <div className="ledger-wrap" tabIndex={0}>
             <table className="ledger">
               <caption className="sr-only">
                 Illustrative gross if every booth ran the same monthly pace
               </caption>
               <thead>
                 <tr>
-                  <th>Pace</th>
-                  <th>One booth / month</th>
-                  <th>{EXIT_BOOTHS} booths / month</th>
-                  <th>{EXIT_BOOTHS} booths / year</th>
+                  <th scope="col">Pace</th>
+                  <th scope="col">One booth / month</th>
+                  <th scope="col">{EXIT_BOOTHS} booths / month</th>
+                  <th scope="col">{EXIT_BOOTHS} booths / year</th>
                 </tr>
               </thead>
               <tbody>
@@ -211,8 +208,8 @@ export function Cities() {
           The first wave is a few {BRAND} booths in a city, in rooms with the foot traffic the
           booth was built for. Each city gets management for the booths that stay. A room an
           outside broker opens pays that broker 8% of gross. A temporary photobooth install splits
-          its profit 50/50. Real estate development and event production outside the booth are
-          Dreamstate&apos;s own work. Rooms and people stay in the book until we sign.
+          its profit 50/50. Real estate development and event production outside the booth are my
+          own work. Rooms and people stay in the book until we sign.
         </p>
         <div className="city-layout">
           <div className="city-list" role="group" aria-label="Cities">
@@ -244,11 +241,11 @@ export function Close() {
   const asks = [
     [
       "Confirm the split and the equity",
-      `Locations pay the venue ${percent(VENUE_SHARE)}. Commission is monthly, on each machine's net: the company's ${percent(COMPANY_SHARE)} minus that machine's maintenance. Gross under ${money(RATE_LINE_20)} is ${percent(RATE_LOW)} on up to ${money(RATE_LINE_LOW)} of that net. From ${money(RATE_LINE_20)} until ${money(RATE_LINE_HIGH)} the month is 20% on the whole net. At ${money(RATE_LINE_HIGH)} or more it is 30%. Once the year's gross reaches ${money(RATE_YEAR_20)}, later months hold 20%. Dreamstate holds ${percent(EQUITY_SHARE)} of the company. Memory Lane holders hold ${percent(1 - EQUITY_SHARE)}. The company pays the notes. The sale is at the end of year ${HOLD_YEARS}.`,
+      `Locations pay the venue ${percent(VENUE_SHARE)}. Commission is monthly, on each machine's net: the company's ${percent(COMPANY_SHARE)} minus that machine's maintenance. Gross under ${money(RATE_LINE_20)} is ${percent(RATE_LOW)} on up to ${money(RATE_LINE_LOW)} of that net. From ${money(RATE_LINE_20)} until ${money(RATE_LINE_HIGH)} the month is 20% on the whole net. At ${money(RATE_LINE_HIGH)} or more it is 30%. Once the year's gross reaches ${money(RATE_YEAR_20)}, later months hold 20%, unless that month is itself at the 30% line. I hold ${percent(EQUITY_SHARE)} of the company. Memory Lane holders hold ${percent(1 - EQUITY_SHARE)}. The company pays the notes. The sale is at the end of year ${HOLD_YEARS}.`,
     ],
     [
       "Sign the agreement",
-      `Phil Tchahey, for ${BRAND}, and ${PARTNER}. No venue, broker, or crew lead before that signature.`,
+      `Phil Tchahey, for ${BRAND}, and ${PARTNER} No venue, broker, or crew lead before that signature.`,
     ],
     [
       "Fund the thirty booths",
@@ -256,11 +253,11 @@ export function Close() {
     ],
     [
       "Bring the booth count up to 200",
-      `${PARTNER} will bring the booth count up to ${EXIT_BOOTHS}. ${PARTNER} has the right to install ${EXIT_BOOTHS} booths. The ${EXISTING_BOOTHS} already on the ground are not part of those ${EXIT_BOOTHS}. The company cannot reassign that right. Other partners may work placements of their own. Those do not replace the ${EXIT_BOOTHS} ${PARTNER} has the right to install, and they are not in this budget. The sale is at the end of year ${HOLD_YEARS}. Monthly gross sets the commission rate. A room an outside broker opens pays that broker 8% of gross, the venue 17%, and the company 75%. Direct rooms stay 80/20. A temporary photobooth install splits its profit 50/50. Income in that contract that is not the booth, and independent real estate development or event production for these clients, stays with Dreamstate.`,
+      `Bring the count up to ${EXIT_BOOTHS} under the install right in the offer. ${EXISTING_BOOTH_RULE} The sale is at the end of year ${HOLD_YEARS}. Monthly gross sets the commission rate. A room an outside broker opens pays that broker 8% of gross, the venue 17%, and the company 75%. Direct rooms stay 80/20. A temporary photobooth install splits its profit 50/50. Income in that contract that is not the booth, and independent real estate development or event production for these clients, stays with me.`,
     ],
     [
-      "Follow Dreamstate's direction",
-      "Memory Lane follows Dreamstate's direction in securing reasonable financing, according to the rate of growth and the ability to scale. Memory Lane furnishes the current finances, keeps accurate accounting, maintains the manufacturer, and keeps the software, the tracking, and the backend requests that make the systems scale. Those duties stay with Memory Lane. They do not move the notes onto commission, and they do not sell equity.",
+      "Follow my direction",
+      "Memory Lane follows my direction in securing reasonable financing, according to the rate of growth and the ability to scale. Memory Lane furnishes the current finances, keeps accurate accounting, maintains the manufacturer, and keeps the software, the tracking, and the backend requests that make the systems scale. Those duties stay with Memory Lane. They do not move the notes onto commission, and they do not sell equity.",
     ],
   ];
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
-import { showEconomics, type ShowInput } from "@/lib/events";
+import { SAMPLE_SHOW, showEconomics, type ShowInput } from "@/lib/events";
 import {
   BRAND,
   COMPANY_SHARE,
@@ -14,19 +14,7 @@ import {
   percent,
 } from "@/lib/deal";
 
-const OPEN: ShowInput = {
-  booths: 1,
-  days: 3,
-  loadInHours: 0,
-  loadOutHours: 0,
-  laborRate: 0,
-  truckDays: 2,
-  truckDayRate: 0,
-  rentalFee: 0,
-  grant: 0,
-  sessionsPerBoothPerDay: 0,
-  outsideIncome: 0,
-};
+
 
 function readAmount(value: string, fallback: number): number {
   const next = Number(value);
@@ -34,7 +22,7 @@ function readAmount(value: string, fallback: number): number {
 }
 
 export function EventsPage() {
-  const [show, setShow] = useState<ShowInput>(OPEN);
+  const [show, setShow] = useState<ShowInput>(SAMPLE_SHOW);
   const result = showEconomics(show);
 
   const set = (key: keyof ShowInput) => (event: ChangeEvent<HTMLInputElement>) => {
@@ -64,7 +52,7 @@ export function EventsPage() {
               <span>Events</span>
               <span className="acc">Priced per show</span>
             </p>
-            <h2>Festivals, popups, and events.</h2>
+            <h1>Festivals, popups, and events.</h1>
             <p className="deck">
               A booth that stays in a room is the monthly rate and the year-3 evaluation. A
               festival, a popup, or a private event is not. Profit on a temporary photobooth
@@ -105,9 +93,9 @@ export function EventsPage() {
 
             <h3 className="subhead">Price this show</h3>
             <p className="deck">
-              Labor, the truck, the rental fee, and the grant start at zero. Nothing below is a
-              quote. Truck days start at two: one day out, one day back. The booth&apos;s planning
-              value is {money(PER_BOOTH_PLAN)}.
+              This opens on the sample show: 2 booths, 3 days, an $8,000 rental, and a $2,000
+              grant, with the labor, truck, and sessions from the events sheet. Change any figure.
+              Nothing below is a quote. The booth&apos;s planning value is {money(PER_BOOTH_PLAN)}.
             </p>
             <div className="assume">
               <div className="assume-grid">

@@ -63,8 +63,8 @@ export function CommissionLab() {
             <strong>{money(spot.commission.fee)}</strong>
           </p>
           <p>
-            <span className="readout-label">Rate later months hold</span>
-            <strong>{percent(spot.year.rate)}</strong>
+            <span className="readout-label">Rate on this pace</span>
+            <strong>{percent(shown.find((month) => month.month === 12)?.rate ?? spot.year.rate)}</strong>
           </p>
         </div>
       </div>
@@ -93,17 +93,17 @@ export function CommissionLab() {
           <dd>{money(net)}</dd>
         </div>
       </dl>
-      <div className="ledger-wrap">
+      <div className="ledger-wrap" tabIndex={0}>
         <table className="ledger">
           <caption className="sr-only">Twelve months of commission on one machine</caption>
           <thead>
             <tr>
-              <th>Month</th>
-              <th>Net</th>
-              <th>Base with carry</th>
-              <th>Rate</th>
-              <th>Paid this month</th>
-              <th>Carries</th>
+              <th scope="col">Month</th>
+              <th scope="col">Net</th>
+              <th scope="col">Base with carry</th>
+              <th scope="col">Rate</th>
+              <th scope="col">Paid this month</th>
+              <th scope="col">Carries</th>
             </tr>
           </thead>
           <tbody>
@@ -162,7 +162,9 @@ export function CommissionLab() {
         Carry does not raise the rate. Gross from {money(RATE_LINE_20)} until{" "}
         {money(RATE_LINE_HIGH)} pays 20% on the whole net. Gross of {money(RATE_LINE_HIGH)} or more
         pays 30% on the whole net. Once the year&apos;s gross reaches {money(RATE_YEAR_20)}, later
-        months hold 20%.
+        months hold 20% when that month is not itself at the 30% line. At {money(PACE_HIGH)} every
+        month is already at or above {money(RATE_LINE_HIGH)}, so the table stays at 30% and the
+        hold does not apply. The rate above is that month&apos;s rate.
       </p>
       <h3 className="subhead">
         {money(5_000)} gross, then {money(6_000)}
@@ -173,17 +175,17 @@ export function CommissionLab() {
         carries. Month 2 collects {money(6_000)}. Gross has reached {money(RATE_LINE_20)} and is
         under {money(RATE_LINE_HIGH)}, so that month is 20% on the whole net.
       </p>
-      <div className="ledger-wrap">
+      <div className="ledger-wrap" tabIndex={0}>
         <table className="ledger">
           <caption className="sr-only">Five thousand dollar month, then a six thousand dollar month</caption>
           <thead>
             <tr>
-              <th>Month</th>
-              <th>Net</th>
-              <th>Base with carry</th>
-              <th>Rate</th>
-              <th>Paid this month</th>
-              <th>Carries</th>
+              <th scope="col">Month</th>
+              <th scope="col">Net</th>
+              <th scope="col">Base with carry</th>
+              <th scope="col">Rate</th>
+              <th scope="col">Paid this month</th>
+              <th scope="col">Carries</th>
             </tr>
           </thead>
           <tbody>
