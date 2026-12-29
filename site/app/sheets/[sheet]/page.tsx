@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SheetBody, SheetFrame, SHEETS, type SheetId } from "@/components/sheets";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return SHEETS.map((sheet) => ({ sheet: sheet.id }));
 }
@@ -14,7 +16,7 @@ export async function generateMetadata({
   const { sheet } = await params;
   const found = SHEETS.find((item) => item.id === sheet);
   return {
-    title: found ? `Memory Lane — ${found.title}` : "Memory Lane",
+    title: found ? `Memory Lane: ${found.title}` : "Memory Lane",
     robots: { index: false, follow: false },
   };
 }

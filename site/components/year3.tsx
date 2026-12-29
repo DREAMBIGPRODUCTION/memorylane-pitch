@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { LOAN_BILLING, LOAN_NOTE, PRETAX_NOTE } from "@/lib/content";
 import {
   CITY_COUNT,
   CITY_OVERHEAD,
@@ -24,6 +25,7 @@ import {
   MULTIPLE_HIGH,
   MULTIPLE_LOW,
   PER_BOOTH_PLAN,
+  PILOT_BOOTHS,
   SERVICE_RESERVE,
   TRAVEL_RESERVE,
   VENUE_SHARE,
@@ -82,8 +84,9 @@ export function YearThreeSection() {
         <h2>What the company is worth at the sale.</h2>
         <p className="deck">
           Two different 80/20 splits. At a location, the company keeps {percent(COMPANY_SHARE)}{" "}
-          and the venue keeps {percent(VENUE_SHARE)}. At the company, I hold{" "}
-          {percent(EQUITY_SHARE)} and {percent(1 - EQUITY_SHARE)} stays with Memory Lane holders.
+          and the venue keeps {percent(VENUE_SHARE)}. At the company, the{" "}
+          {percent(EQUITY_SHARE)} vests in milestones and is fully vested at {EXIT_BOOTHS} booths.
+          Memory Lane holders keep the rest.
           Commission is paid monthly on each placed machine&apos;s net. It runs during the hold,
           and this model ends it at the sale. The {EXISTING_BOOTHS} booths already on the ground
           stay in the company totals. I did not place them, so the commission on them stays with
@@ -105,7 +108,7 @@ export function YearThreeSection() {
         <div className="year3">
           <div className="lab-top">
             <div>
-              <p className="readout-label">I hold {percent(EQUITY_SHARE)} of the equity</p>
+              <p className="readout-label">Fully vested {percent(EQUITY_SHARE)} at the sale</p>
               <p className="readout-keep">{money(view.dreamstate)}</p>
             </div>
             <div className="readout-grid">
@@ -220,7 +223,7 @@ export function YearThreeSection() {
               <dd>{money(view.equityValue)}</dd>
             </div>
             <div className="is-result">
-              <dt>I hold {percent(EQUITY_SHARE)}</dt>
+              <dt>Fully vested {percent(EQUITY_SHARE)}</dt>
               <dd>{money(view.dreamstate)}</dd>
             </div>
             <div>
@@ -246,7 +249,7 @@ export function YearThreeSection() {
                   <th scope="col">EBITDA</th>
                   <th scope="col">Enterprise value</th>
                   <th scope="col">Equity</th>
-                  <th scope="col">I hold {percent(EQUITY_SHARE)}</th>
+                  <th scope="col">Fully vested {percent(EQUITY_SHARE)}</th>
                 </tr>
               </thead>
               <tbody>
@@ -278,7 +281,7 @@ export function YearThreeSection() {
                   <th scope="col">Factor</th>
                   <th scope="col">Enterprise value</th>
                   <th scope="col">Equity after the loan</th>
-                  <th scope="col">I hold {percent(EQUITY_SHARE)}</th>
+                  <th scope="col">Fully vested {percent(EQUITY_SHARE)}</th>
                   <th scope="col">Memory Lane {percent(1 - EQUITY_SHARE)}</th>
                 </tr>
               </thead>
@@ -331,8 +334,9 @@ export function YearThreeSection() {
               <dl className="bridge">
                 <div>
                   <dt>
-                    Principal, {view.booths - EXISTING_BOOTHS} new booths plus {money(TRAVEL_RESERVE)}{" "}
-                    of travel
+                    Principal, {Math.max(0, view.booths - EXISTING_BOOTHS - PILOT_BOOTHS)} booths on
+                    the notes plus {money(TRAVEL_RESERVE)} of travel. The {PILOT_BOOTHS}-booth pilot
+                    is not in this.
                   </dt>
                   <dd>{money(view.loanPrincipal)}</dd>
                 </div>
@@ -366,18 +370,17 @@ export function YearThreeSection() {
                 </div>
               </dl>
               <p>
-                No loan balance was provided. This finances the new booths at {money(PER_BOOTH_PLAN)}{" "}
-                each. The {EXISTING_BOOTHS} booths already on the ground are treated as owned.
-                The company pays the new booths, the {money(TRAVEL_RESERVE)} travel reserve, and the
-                interest. None of that comes out of commission. The note is hard money
-                at {loanPercent}% a year, interest-only, paid off in {HARD_MONEY_MONTHS_SHORT} to{" "}
-                {HARD_MONEY_MONTHS_LONG} months. {loanPercent}% is a current hard-money planning
-                rate, not a quote. The year being valued already has the booths in place for the
-                full year, so a note of that length is retired before the sale. Interest is cash
-                during the hold. It is not taken out of EBITDA. The monthly figure is rounded.
-                The {HARD_MONEY_MONTHS_SHORT}-month and {HARD_MONEY_MONTHS_LONG}-month totals are
-                the exact interest. The loan does not take equity.
-                Paying the notes does not change the {percent(EQUITY_SHARE)} already held.
+                No loan balance was provided. Hardware is {money(PER_BOOTH_PLAN)} a booth.{" "}
+                {LOAN_NOTE} The {EXISTING_BOOTHS} booths already on the ground are treated as owned.
+                The company pays the borrowed booths, the {money(TRAVEL_RESERVE)} travel reserve, and
+                the interest. None of that comes out of commission. The note is hard money at{" "}
+                {loanPercent}% a year, interest-only. {LOAN_BILLING} {loanPercent}% is a current
+                hard-money planning rate, not a quote. The year being valued already has the booths
+                in place for the full year, so a note of that length is retired before the sale.
+                Interest is cash during the hold. It is not taken out of EBITDA. The monthly figure
+                is rounded. The {HARD_MONEY_MONTHS_SHORT}-month and {HARD_MONEY_MONTHS_LONG}-month
+                totals are the exact interest. The loan does not take equity. Paying the notes does
+                not vest a tranche and does not unwind one that has vested. {PRETAX_NOTE}
               </p>
             </article>
           </div>

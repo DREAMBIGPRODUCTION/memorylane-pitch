@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { EXISTING_BOOTH_RULE } from "@/lib/content";
+import { EXISTING_BOOTH_RULE, EQUITY_VESTING, LOAN_BILLING, LOAN_NOTE, PRETAX_NOTE, TRAVEL_STIPEND } from "@/lib/content";
 import { buildPlan, type PhaseRollup } from "@/lib/plan";
 import { SAMPLE_SHOW, showEconomics } from "@/lib/events";
 import {
@@ -30,7 +30,15 @@ import {
   PACE_BASE,
   PACE_HIGH,
   PACE_MID,
+  LOAN_BOOTHS,
+  LOAN_MACHINES,
+  LOAN_PRINCIPAL,
+  WAVE_LOAN_PRINCIPAL,
   PER_BOOTH_PLAN,
+  PILOT_BOOTHS,
+  PILOT_CAPITAL,
+  PILOT_END_MONTH,
+  PRIOR_ALL_LOAN,
   RATE_LOW,
   RATE_LINE_20,
   RATE_LINE_HIGH,
@@ -44,6 +52,7 @@ import {
   TRAVEL_SHORT_MONTHS,
   VENUE_SHARE,
   brokerMachineYear,
+  hardMoneyInterest,
   locationEconomics,
   money,
   percent,
@@ -97,12 +106,14 @@ export function SheetFrame({
             </Link>
           ))}
         </nav>
+        <span className="sheet-confidential">Confidential</span>
         <Link className="text-link" href="/">
           Proposal
         </Link>
       </header>
       <main>
         <h1>{title}</h1>
+        <p className="fine">{PRETAX_NOTE}</p>
         {children}
       </main>
     </div>
@@ -195,7 +206,6 @@ function Grid({
 }
 
 function DealSheet() {
-  const machines = (EXIT_BOOTHS - EXISTING_BOOTHS) * PER_BOOTH_PLAN;
   return (
     <div className="sheet-grid">
       <Stack
@@ -204,8 +214,13 @@ function DealSheet() {
           {
             name: "Equity",
             rows: [
-              ["Dreamstate Ventures Inc.", percent(EQUITY_SHARE)],
-              ["Memory Lane holders", percent(1 - EQUITY_SHARE)],
+              ["At signing", "None vested"],
+              ["30 new booths", "5% vests and locks"],
+              ["100 total booths", "7.5% more. 12.5% vested"],
+              ["200 total booths", `7.5% more. Full ${percent(EQUITY_SHARE)} vested`],
+              ["Sale or early exit", "Unvested equity accelerates in full"],
+              ["Clawback", "None. A vested tranche stays"],
+              ["Memory Lane holders", `The rest, ${percent(1 - EQUITY_SHARE)} when fully vested`],
             ],
           },
           {
@@ -255,8 +270,8 @@ function DealSheet() {
             rows: [
               ["Booths today", String(EXISTING_BOOTHS)],
               ["Commission on the 4", "Stays with Phil. I did not place them."],
-              ["In the equity", "The 20% covers the whole company, including the 4."],
-              ["Relocation", "Open if they underperform or resources are tight, subject to the venue contract."],
+              ["In the equity", "The vested 20% covers the whole company, including the 4."],
+              ["Relocation", "Open if there is a better plan and they are underperforming or resources are lacking, as long as cancellation stays within the venue contract."],
               ["Booths at the sale", String(EXIT_BOOTHS)],
               ["Cities", String(CITY_COUNT)],
               ["City allowance", `${money(CITY_OVERHEAD)} / city / month`],
@@ -268,22 +283,30 @@ function DealSheet() {
             name: "Machines and travel",
             rows: [
               ["Allowance / booth", money(PER_BOOTH_PLAN)],
+              [`Owner-funded pilot, ${PILOT_BOOTHS} booths`, `${money(PILOT_CAPITAL)}. Not a note.`],
               [`First ${NEW_BOOTHS} machines`, money(CAPITAL)],
+              [`Travel, months 1 to ${PILOT_END_MONTH}`, `${money(0)} (Miami pilot, ${PILOT_BOOTHS} booths)`],
               [
-                `Travel, months 1–${TRAVEL_SHORT_MONTHS}`,
-                `${money(TRAVEL_SHORT_MONTH)} / month · ${money(TRAVEL_ON_FIRST)}`,
+                `Travel, months ${PILOT_END_MONTH + 1} to ${TRAVEL_SHORT_MONTHS}`,
+                `${money(TRAVEL_SHORT_MONTH)} / month. ${money(TRAVEL_ON_FIRST)}`,
               ],
-              ["Travel, months 7–24", `${money(TRAVEL_BUILD_MONTH)} / month · ${money(TRAVEL_ON_BUILD)}`],
+              ["Travel, months 7 to 24", `${money(TRAVEL_BUILD_MONTH)} / month. ${money(TRAVEL_ON_BUILD)}`],
               ["Travel in the notes", money(TRAVEL_RESERVE)],
-              [`Machines, ${EXIT_BOOTHS - EXISTING_BOOTHS} booths`, money(machines)],
-              ["Principal", money(machines + TRAVEL_RESERVE)],
+              [`Machines on the notes, ${LOAN_BOOTHS} booths`, money(LOAN_MACHINES)],
+              ["Principal", money(LOAN_PRINCIPAL)],
+              ["If the pilot had been borrowed", money(PRIOR_ALL_LOAN)],
             ],
           },
           {
             name: "Loan",
             rows: [
               ["Rate", `${percent(LOAN_RATE)} a year`],
-              ["Term", `${HARD_MONEY_MONTHS_SHORT}–${HARD_MONEY_MONTHS_LONG} months, interest only`],
+              ["Months 3 to 6 notes", money(WAVE_LOAN_PRINCIPAL)],
+              ["9-month interest, months 3 to 6", money(hardMoneyInterest(WAVE_LOAN_PRINCIPAL, LOAN_RATE, HARD_MONEY_MONTHS_LONG))],
+              ["9-month interest, all notes", money(hardMoneyInterest(LOAN_PRINCIPAL, LOAN_RATE, HARD_MONEY_MONTHS_LONG))],
+              ["6-month interest, all notes", money(hardMoneyInterest(LOAN_PRINCIPAL, LOAN_RATE, HARD_MONEY_MONTHS_SHORT))],
+              ["Term", LOAN_BILLING],
+              ["What the notes are", LOAN_NOTE],
               ["From commission", money(0)],
               ["Company pays", "Principal and interest"],
               ["Balance at the sale", money(0)],
@@ -493,7 +516,8 @@ function PlanSheet() {
   return (
     <>
       <p className="fine">
-        {EXISTING_BOOTH_RULE} Gross includes those booths. The commission column does not.
+        {EXISTING_BOOTH_RULE} Gross includes those booths. The commission column does not.{" "}
+        {TRAVEL_STIPEND}
       </p>
       <Grid caption={`${money(EVAL_MONTH)} a booth`} columns={PLAN_COLUMNS} rows={phaseTable(EVAL_MONTH)} />
       <Grid caption={`${money(PACE_BASE)} a booth`} columns={PLAN_COLUMNS} rows={phaseTable(PACE_BASE)} />
@@ -521,6 +545,7 @@ function YearSheet() {
   const loan = yearThree({ monthlyGrossEach: EVAL_MONTH });
   return (
     <>
+      <p className="fine">{EQUITY_VESTING}</p>
       <Grid
         caption={`${EXIT_BOOTHS} operating, ${EXIT_BOOTHS - EXISTING_BOOTHS} commissioned, ${MULTIPLE_BASE}×`}
         columns={[
@@ -533,14 +558,14 @@ function YearSheet() {
           "City allowance",
           "EBITDA",
           `${MULTIPLE_BASE}×`,
-          `I hold ${percent(EQUITY_SHARE)}`,
+          `Fully vested ${percent(EQUITY_SHARE)}`,
           `Holders ${percent(1 - EQUITY_SHARE)}`,
         ]}
         mark="Average"
         rows={rows}
       />
       <Grid
-        caption="Loan on the new booths and the travel"
+        caption="Loan on 186 booths and the travel. The pilot is not included."
         columns={["Principal", "From commission", "Company pays", "Interest, 9 months"]}
         rows={[
           [

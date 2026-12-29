@@ -14,9 +14,9 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
-const title = "Memory Lane — Partnership for the Exit";
+const title = "Memory Lane: Partnership for the Exit";
 const description =
-  "A confidential proposal from Dreamstate Ventures Inc. to partner with Memory Lane: 20% equity, about 200 photo booths, and a sale at the end of year 3.";
+  "A confidential proposal from Dreamstate Ventures Inc. to partner with Memory Lane: 20% equity that vests with the booths, about 200 photo booths, and a sale at the end of year 3.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://memorylanestrategist.vercel.app"),

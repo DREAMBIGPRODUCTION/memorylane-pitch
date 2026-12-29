@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SheetFrame, SHEETS } from "@/components/sheets";
 
 export const metadata: Metadata = {
-  title: "Memory Lane — Sheets",
+  title: "Memory Lane: Sheets",
   robots: { index: false, follow: false },
 };
 

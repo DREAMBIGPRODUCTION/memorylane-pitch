@@ -1,4 +1,4 @@
-import { EXISTING_BOOTH_RULE } from "@/lib/content";
+import { EXISTING_BOOTH_RULE, LOAN_BILLING, PRETAX_NOTE, WAVE_ONE } from "@/lib/content";
 import { buildPlan, type PhaseId } from "@/lib/plan";
 import {
   CITY_COUNT,
@@ -24,6 +24,9 @@ import {
   MANAGEMENT_FEE_STEP,
   MANAGEMENT_FEE_TRIGGER,
   NEW_BOOTHS,
+  PILOT_BOOTHS,
+  PILOT_END_MONTH,
+  PILOT_MIN_GROSS,
   PACE_BASE,
   PACE_HIGH,
   PACE_MID,
@@ -32,6 +35,10 @@ import {
   RATE_LINE_HIGH,
   RATE_LINE_LOW,
   PER_BOOTH_PLAN,
+  LOAN_MACHINES,
+  LOAN_PRINCIPAL,
+  WAVE_LOAN_MACHINES,
+  WAVE_LOAN_PRINCIPAL,
   TRAVEL_BUILD_MONTH,
   TRAVEL_ON_BUILD,
   TRAVEL_ON_FIRST,
@@ -57,8 +64,8 @@ function cash(value: number): string {
 
 const PHASE_COPY: Record<PhaseId, { title: string; body: string }> = {
   short: {
-    title: "Sign, and place the first 30.",
-    body: `Five booths a month, only on sites Memory Lane approves. A written no is not a missed booth. Hard money is drawn as each group goes in, and each of these months adds ${money(TRAVEL_SHORT_MONTH)} of travel to that draw. Those notes pay off nine months later, so the principal on this wave comes due in the build, not in these six months.`,
+    title: "Miami pilot, then the rest of the first 30.",
+    body: `${WAVE_ONE} Months 1 and 2 draw no travel stipend and no note. Months 3 through 6 add ${money(TRAVEL_SHORT_MONTH)} a month on the notes. ${LOAN_BILLING} The first of those notes comes due in the build, not in these six months.`,
   },
   build: {
     title: "Place the rest, and stand up every city.",
@@ -66,7 +73,7 @@ const PHASE_COPY: Record<PhaseId, { title: string; body: string }> = {
   },
   exit: {
     title: "Run the full fleet, then sell.",
-    body: "No new booths. All 200 earn for the company for the whole year at the evaluation average. Commission is on the 196 machines this plan places. The 4 already on the ground are outside the agreement: commission on them stays with you, the 20% covers the whole company including them, and they stay open to relocation subject to their venue contracts. This year matches the company valuation. The last note pays off before the sale. The sale is at the end of month 36.",
+    body: "No new booths. All 200 earn for the company for the whole year at the evaluation average. Commission is on the 196 machines this plan places. The 4 already on the ground are outside the agreement: commission on them stays with you, the 20% covers the whole company including them, and they stay open to relocation if there is a better plan and they are underperforming or resources are lacking, as long as any cancellation stays within the venue contract's bounds. This year matches the company valuation. The last note pays off in month 32, before the sale. At 200 total booths the equity is fully vested. A sale or an early exit accelerates any unvested remainder in full. The sale is at the end of month 36.",
   },
 };
 
@@ -142,13 +149,15 @@ export function PlanPage() {
           <span className="sq" aria-hidden="true" />
           Dreamstate
         </a>
-        <a href="#order">Order</a>
-        <a href="#budget">Budget</a>
-        <a href="#commission">Commission</a>
-        <a href="#low">Low end</a>
-        <a href="#holds">Holds</a>
-        <a href="/memory-lane-proposal.pdf">Proposal</a>
-        <a href="/sheets">Sheets</a>
+        <div className="nav-links">
+          <a href="#order">Order</a>
+          <a href="#budget">Budget</a>
+          <a href="#commission">Commission</a>
+          <a href="#low">Low end</a>
+          <a href="#holds">Holds</a>
+          <a href="/memory-lane-proposal.pdf">Proposal</a>
+          <a href="/sheets">Sheets</a>
+        </div>
         <p className="nav-foot">Plan · Confidential · Dec 2026</p>
         <a className="text-link" href="/">
           Back to the proposal
@@ -172,7 +181,8 @@ export function PlanPage() {
               <a className="text-link" href="/memory-lane-one-pager.pdf">one-pager</a>, the{" "}
               <a className="text-link" href="/memory-lane-projections.pdf">projection sheets</a>, the{" "}
               <a className="text-link" href="/memory-lane-milestones.pdf">milestones</a>, the{" "}
-              <a className="text-link" href="/memory-lane-agreement.pdf">draft agreement</a>, and the{" "}
+              <a className="text-link" href="/agreement">agreement</a> (
+              <a className="text-link" href="/memory-lane-agreement.pdf">PDF</a>), and the{" "}
               <a className="text-link" href="/memory-lane-proposal.pdf">full proposal</a>. The draft
               agreement is for counsel. It is not legal advice, and it is not signed.
             </p>
@@ -185,8 +195,9 @@ export function PlanPage() {
             </p>
             <p className="deck">
               The budget uses the long end of the hard-money window, {HARD_MONEY_MONTHS_LONG}{" "}
-              months at {percent(LOAN_RATE)}. Paying a note off at {HARD_MONEY_MONTHS_SHORT} months
-              would put the interest at {money(interestShort)} instead of {money(totals.interest)}.
+              billing months at {percent(LOAN_RATE)}, counted inclusively. {LOAN_BILLING} Paying a
+              note off at {HARD_MONEY_MONTHS_SHORT} months would put the interest at{" "}
+              {money(interestShort)} instead of {money(totals.interest)}. {PRETAX_NOTE}
               Event crews, trucks, and grants are not in these rows. A show is priced on its own
               page before anyone is booked.
             </p>
@@ -226,10 +237,10 @@ export function PlanPage() {
               each city that is open.
               The management fee starts at {money(MANAGEMENT_FEE)} in month {MANAGEMENT_FEE_START}{" "}
               and steps to {money(MANAGEMENT_FEE_STEP)} once company cash, before the fee, has
-              stayed above {money(MANAGEMENT_FEE_TRIGGER)} for three months. Travel of{" "}
-              {money(TRAVEL_ON_FIRST)} sits in the first notes and {money(TRAVEL_ON_BUILD)} sits in
-              the build notes. EBITDA is what remains after commission, the fee, city management,
-              and that travel.
+              stayed above {money(MANAGEMENT_FEE_TRIGGER)} for three months. The travel stipend is{" "}
+              {money(0)} in months 1 and 2, {money(TRAVEL_ON_FIRST)} across months 3 through 6, and{" "}
+              {money(TRAVEL_ON_BUILD)} across the build. EBITDA is what remains after commission, the
+              fee, city management, and that stipend.
             </p>
             <div className="ledger-wrap" tabIndex={0}>
               <table className="ledger wide">
@@ -280,9 +291,15 @@ export function PlanPage() {
             </div>
             <p className="fine">
               {totals.placed} new booths at {money(PER_BOOTH_PLAN)} are{" "}
-              {money(totals.placed * PER_BOOTH_PLAN)} of machines. Travel adds{" "}
-              {money(phases.reduce((sum, phase) => sum + phase.travel, 0))} to those notes, so the
-              principal is {money(totals.principal)}. The company pays that principal and{" "}
+              {money(totals.placed * PER_BOOTH_PLAN)} of machines. The first {PILOT_BOOTHS} of those,
+              {money(PILOT_BOOTHS * PER_BOOTH_PLAN)}, are funded by the owners and are not in the
+              notes. The borrowed machines are {money(LOAN_MACHINES)}. Travel adds{" "}
+              {money(phases.reduce((sum, phase) => sum + phase.travel, 0))}, so the principal is{" "}
+              {money(LOAN_PRINCIPAL)}. Months 3 through 6 borrow {money(WAVE_LOAN_PRINCIPAL)}:{" "}
+              {money(WAVE_LOAN_MACHINES)} of machines and {money(TRAVEL_ON_FIRST)} of stipend.
+              Nine-month interest on those notes is{" "}
+              {money(hardMoneyInterest(WAVE_LOAN_PRINCIPAL, LOAN_RATE, HARD_MONEY_MONTHS_LONG))}.
+              The company pays the {money(totals.principal)} of principal in the table and{" "}
               {money(totals.interest)} of interest. Nothing is taken from the{" "}
               {money(totals.commission)} of commission. The management fee is paid on top of that
               commission. The exit year on its own
@@ -339,7 +356,7 @@ export function PlanPage() {
           <div className="chapter-inner">
             <p className="eyebrow">
               <span>Revenue</span>
-              <span className="acc">Commission alone</span>
+              <span className="acc">Commission, fee, and stipend</span>
             </p>
             <h2>What I collect, month by month.</h2>
             <p className="deck">
@@ -424,21 +441,16 @@ export function PlanPage() {
                     <td>{EXIT_BOOTHS}</td>
                     <td>{money(totals.commission)}</td>
                     <td>{money(phases.reduce((sum, phase) => sum + phase.managementFee, 0))}</td>
-                    <td>
-                      {money(
-                        commissionLeft +
-                          phases.reduce((sum, phase) => sum + phase.managementFee, 0),
-                      )}
-                    </td>
+                    <td>{money(phases.reduce((sum, phase) => sum + phase.dreamstateCash, 0))}</td>
                     <td>{money(commissionLeft)}</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <p className="fine">
-              Kept this month is the commission plus the management fee. Commission in hand is the
-              running commission. The company pays the notes, so neither column is reduced by
-              principal or interest. Highlighted months are the exit year. Figures on this page
+              Kept this month is the commission, the management fee, and the travel stipend. Commission
+              in hand is the running commission. The company pays the notes, so neither column is
+              reduced by principal or interest. The stipend is not taken from commission. Highlighted months are the exit year. Figures on this page
               are rounded to the nearest dollar. The{" "}
               <a className="text-link" href="/memory-lane-proposal.pdf">
                 written proposal
@@ -479,7 +491,7 @@ export function PlanPage() {
               month. Over{" "}
               {HOLD_MONTHS} months the commission is {cash(lowSum.commission)}. The company pays
               the notes, including the travel in them, so that commission is not reduced. The
-              management fee is added on top. I keep {cash(lowSum.dreamstateCash)}. The
+              management fee and the travel stipend are added on top. I keep {cash(lowSum.dreamstateCash)}. The
               company keeps {cash(lowSum.companyCash)} after commission, the fee, the city
               allowance, the install, and the full interest and principal. Together, after every
               outside bill, the {HOLD_MONTHS} months leave{" "}
@@ -590,11 +602,10 @@ export function PlanPage() {
             </div>
             <p className="fine">
               Company is machine net, minus commission, the management fee, the city allowance, the
-              install, the full interest, and the full principal balloon. I keep the
-              commission plus the fee. Together is machine net, minus the city allowance, the
-              install, the full interest, and the full balloon. The two keeps add up to together.
-              Travel is inside the balloon,
-              because it was drawn with the note. Venue share and machine maintenance are already
+              install, the full interest, and the full principal balloon. I keep the commission, the
+              fee, and the travel stipend in the month it is paid. Together is the two keeps added
+              up. The company repays the stipend inside the balloon, because it was drawn on the
+              note. Venue share and machine maintenance are already
               out of machine net. A month that places 5 or 10 machines is charged per machine, not
               rounded up to a full truck day. A short day would still rent the truck. That ceiling
               is not in these rows. Months 11 through 24 place 9, which is three full days. Event
@@ -638,22 +649,34 @@ export function PlanPage() {
                 </p>
               </li>
               <li className="step">
+                <p className="kicker">Months 1 to {PILOT_END_MONTH}</p>
+                <h3>{PILOT_BOOTHS} booths in Miami.</h3>
+                <p>
+                  The pilot is placed within 45 to 60 days. Memory Lane&apos;s owners fund these{" "}
+                  {PILOT_BOOTHS} booths, {money(PILOT_BOOTHS * PER_BOOTH_PLAN)}, and that money is
+                  not a loan. Each booth has a {money(PILOT_MIN_GROSS)} a month minimum average gross
+                  target, if Memory Lane supplies the {PILOT_BOOTHS} booths and the sites are
+                  approved on time. I can relocate an underperforming pilot booth to a stronger
+                  approved venue. The travel stipend is {money(0)} in these months.
+                </p>
+              </li>
+              <li className="step">
                 <p className="kicker">Month 6</p>
                 <h3>The first {NEW_BOOTHS} are in, or declined.</h3>
                 <p>
-                  I originate the rooms, install the booths that are approved, supply
-                  them, and has standing management in the cities those booths land in. This budget
-                  has two cities open by month 6.
+                  I originate the rooms, install the booths that are approved, and supply them.
+                  Standing management is in the cities those booths land in. This budget has two
+                  cities open by month 6. Hitting {NEW_BOOTHS} new booths vests the first 5%.
                 </p>
               </li>
               <li className="step">
                 <p className="kicker">Each payoff month</p>
                 <h3>The company pays the note.</h3>
                 <p>
-                  Nine months after a group of booths is financed, the company pays that draw,
-                  including the travel in it, and the interest. Commission is not used. The payment
-                  does not change the {percent(EQUITY_SHARE)} equity. The management fee is not a
-                  loan payment. Memory Lane follows my direction in securing reasonable
+                  {LOAN_BILLING} The company pays that draw, including any travel stipend in it, and
+                  the interest. Commission is not used. The payment does not change a vested equity
+                  tranche. The management fee is not a loan payment. Memory Lane follows my
+                  direction in securing reasonable
                   financing, according to the rate of growth and the ability to scale. Memory Lane
                   furnishes the current finances, keeps the accounting, maintains the manufacturer,
                   and keeps the software, the tracking, and the backend requests that make the
@@ -692,10 +715,11 @@ export function PlanPage() {
                 <p className="kicker">Month {HOLD_MONTHS}</p>
                 <h3>Sell the company.</h3>
                 <p>
-                  The hard-money notes are already paid off. I hold {percent(EQUITY_SHARE)}, and that
-                  stake covers the whole company, including the {EXISTING_BOOTHS} booths already on
-                  the ground. Memory Lane holders hold the rest. In this model the monthly
-                  commission ends at the sale.
+                  The hard-money notes are already paid off. The full {percent(EQUITY_SHARE)} is vested
+                  at {EXIT_BOOTHS} total booths, and that stake covers the whole company, including
+                  the {EXISTING_BOOTHS} booths already on the ground. Memory Lane holders hold the
+                  rest. If the sale comes earlier, unvested equity accelerates at closing. In this
+                  model the monthly commission ends at the sale.
                 </p>
               </li>
             </ol>

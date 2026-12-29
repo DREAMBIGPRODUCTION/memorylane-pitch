@@ -1,7 +1,51 @@
-import { EQUITY_SHARE, EXISTING_BOOTHS, percent } from "@/lib/deal";
+import {
+  CAPITAL,
+  EQUITY_SHARE,
+  EXISTING_BOOTHS,
+  EXIT_BOOTHS,
+  FIRST_LOAN_MONTH,
+  HARD_MONEY_MONTHS_LONG,
+  HARD_MONEY_MONTHS_SHORT,
+  LAST_DRAW_MONTH,
+  LOAN_BOOTHS,
+  LOAN_MACHINES,
+  LOAN_PRINCIPAL,
+  NEW_BOOTHS,
+  PARTNER,
+  PER_BOOTH_PLAN,
+  PILOT_BOOTHS,
+  PILOT_CAPITAL,
+  PILOT_END_MONTH,
+  PILOT_MIN_GROSS,
+  PRIOR_ALL_LOAN,
+  TRAVEL_BUILD_MONTH,
+  TRAVEL_ON_BUILD,
+  TRAVEL_ON_FIRST,
+  TRAVEL_RESERVE,
+  TRAVEL_SHORT_MONTH,
+  WAVE_LOAN_PRINCIPAL,
+  loanPayoffMonth,
+  money,
+  percent,
+} from "@/lib/deal";
 
 /** Commission stays with Phil. Equity includes the four. Relocation stays open. */
-export const EXISTING_BOOTH_RULE = `The ${EXISTING_BOOTHS} booths already on the ground are outside this agreement. I did not place them, so the commission on them stays with you. They remain in the company, and the ${percent(EQUITY_SHARE)} covers the whole company, including those ${EXISTING_BOOTHS}. They stay open to relocation if they are underperforming or resources are constrained and a better plan is ready, subject to the cancellation terms of their venue contracts.`;
+export const EXISTING_BOOTH_RULE = `The ${EXISTING_BOOTHS} booths already on the ground are outside this agreement. I did not place them, so the commission on them stays with you. They remain in the company, and the ${percent(EQUITY_SHARE)} covers the whole company, including those ${EXISTING_BOOTHS}. They stay open to relocation if there is a better plan and they are underperforming or resources are lacking, as long as any cancellation stays within the venue contract's bounds.`;
+
+/** Pilot, then the rest of Wave 1, then the national count. Supply gates every placement. */
+export const WAVE_ONE = `Months 1 and 2 are the ${PILOT_BOOTHS}-booth Miami pilot, placed within 45 to 60 days. Memory Lane's owners fund those booths personally, ${money(PILOT_CAPITAL)}, and that money is not a loan. Each pilot booth has a ${money(PILOT_MIN_GROSS)} a month minimum average gross target, and that window holds only if Memory Lane supplies the ${PILOT_BOOTHS} booths. I can move an underperforming booth to a stronger site you have approved. Months 3 through 6 place the next ${NEW_BOOTHS - PILOT_BOOTHS} booths, so ${NEW_BOOTHS} new booths and ${EXISTING_BOOTHS + NEW_BOOTHS} total are in by month 6. Months 7 through 24 place the final ${EXIT_BOOTHS - EXISTING_BOOTHS - NEW_BOOTHS} booths, reaching ${EXIT_BOOTHS - EXISTING_BOOTHS} new and ${EXIT_BOOTHS} total, including the ${EXISTING_BOOTHS} already on the ground. Every placement in that schedule depends on the booths being supplied in time. A site you decline in writing is not a missed placement. Once the Miami pilot proves out, the agreement continues through the remaining ${NEW_BOOTHS - PILOT_BOOTHS} booths of Wave 1 and the rollout to ${EXIT_BOOTHS}.`;
+
+/** Not granted at signing. Earned tranches lock. A sale or an early exit accelerates the rest. */
+export const EQUITY_VESTING = `The ${percent(EQUITY_SHARE)} is not granted at signing. It vests as the booths land. 5% vests at ${NEW_BOOTHS} new booths, the month-6 gate: the ${PILOT_BOOTHS} Miami pilot booths plus the other ${NEW_BOOTHS - PILOT_BOOTHS} in months 1 through 6. Another 7.5% vests at 100 total booths, which is 12.5% vested. The last 7.5% vests at ${EXIT_BOOTHS} total booths, the full ${percent(EQUITY_SHARE)}. Once a milestone is hit, that tranche is earned and locked. It is not forfeited, and there is no clawback. A sale or an early exit accelerates any unvested remainder in full. The ${percent(EQUITY_SHARE)} is equity in the whole company, including the ${EXISTING_BOOTHS} booths already on the ground. Memory Lane holders keep the rest. The stake is not sold to fund booths. Paying the notes does not vest a tranche and does not unwind one that has vested. Commission during the hold is separate from the equity.`;
+
+/** Paid to Dreamstate from the notes, starting the month after the pilot. */
+export const TRAVEL_STIPEND = `The travel stipend is ${money(0)} a month in months 1 and 2, while the ${PILOT_BOOTHS}-booth Miami pilot is placed. It starts after the pilot is placed: ${money(TRAVEL_SHORT_MONTH)} a month in months 3 through 6 (${money(TRAVEL_ON_FIRST)} in that window) and ${money(TRAVEL_BUILD_MONTH)} a month in months 7 through 24 (${money(TRAVEL_ON_BUILD)}). Months 25 through 36 are ${money(0)}. The reserve across 36 months is ${money(TRAVEL_RESERVE)}. The company pays 100% of it. It is never taken from commission. It is drawn inside the monthly notes starting in month 3, and it is paid to ${PARTNER} on the 1st of each of those months, or with that month's draw.`;
+
+export const LOAN_BILLING = `Each note runs for ${HARD_MONEY_MONTHS_LONG} billing months, counted inclusively. The first note is the month-${FIRST_LOAN_MONTH} draw, and it pays off in month ${loanPayoffMonth(FIRST_LOAN_MONTH)}. The month-${LAST_DRAW_MONTH} draw pays off in month ${loanPayoffMonth(LAST_DRAW_MONTH)}. A ${HARD_MONEY_MONTHS_SHORT}-month payoff is the short end of the same window, so the month-${FIRST_LOAN_MONTH} draw would pay off in month ${loanPayoffMonth(FIRST_LOAN_MONTH, HARD_MONEY_MONTHS_SHORT)}.`;
+
+export const LOAN_NOTE = `The notes are ${money(LOAN_PRINCIPAL)}: ${LOAN_BOOTHS} booths at ${money(PER_BOOTH_PLAN)} (${money(LOAN_MACHINES)}) plus ${money(TRAVEL_RESERVE)} of travel. The ${PILOT_BOOTHS}-booth Miami pilot, ${money(PILOT_CAPITAL)}, is funded by Memory Lane's owners and is not in that principal. If the pilot had been borrowed with the rest, the notes would have been ${money(PRIOR_ALL_LOAN)}.`;
+
+export const PRETAX_NOTE = "All revenue, EBITDA, and cash figures are shown pre-tax.";
 
 export const nav = [
   { id: "offer", n: "01", label: "Offer" },
@@ -130,11 +174,19 @@ export const terms: readonly { label: string; body: string }[] = [
   },
   {
     label: "First capital",
-    body: "About $300,000 of machines for 30 more booths, about $10,000 a booth, plus $24,000 of travel, $4,000 a month for the six months those booths go in. The travel is drawn with those notes. Memory Lane owns the machines. I am not paid out of that capital. The company pays the machines, the travel, and the interest. Commission is not used.",
+    body: `The Miami pilot is ${money(PILOT_CAPITAL)} for ${PILOT_BOOTHS} booths at ${money(PER_BOOTH_PLAN)} each, paid by Memory Lane's owners, not borrowed. The other ${NEW_BOOTHS - PILOT_BOOTHS} booths in months 3 through 6 are ${money(CAPITAL - PILOT_CAPITAL)} of machines, plus ${money(TRAVEL_ON_FIRST)} of travel stipend, ${money(WAVE_LOAN_PRINCIPAL)} on the notes. Memory Lane owns the machines. I am not paid out of the machine capital. The company pays the borrowed machines, the stipend, and the interest. Commission is not used.`,
+  },
+  {
+    label: "Miami pilot",
+    body: WAVE_ONE,
+  },
+  {
+    label: "Travel stipend",
+    body: TRAVEL_STIPEND,
   },
   {
     label: "The loan",
-    body: "New booths are financed with hard money. The planning rate is 14% a year, interest-only, paid off in 6 to 9 months. 14% is not a quote. The lender does not take equity. The first notes include $4,000 a month of travel. Each build-month note, through month 24, includes $8,000 of travel, $144,000 across the build. The company pays the principal and the interest, including the travel. Commission is not used. The notes are retired before the sale.",
+    body: `After the owner-funded pilot, the remaining new booths are financed with hard money. The planning rate is 14% a year, interest-only. ${LOAN_NOTE} ${LOAN_BILLING} 14% is not a quote. The lender does not take equity. The company pays the principal and the interest, including the travel stipend drawn from month 3. Commission is not used. The notes are retired before the sale.`,
   },
   {
     label: "Financing and the books",
@@ -150,11 +202,11 @@ export const terms: readonly { label: string; body: string }[] = [
   },
   {
     label: "Equity",
-    body: "Dreamstate Ventures Inc. holds 20% of the whole company, including the 4 booths already on the ground. Memory Lane holders hold 80%. That stake is not sold to fund booths. The company pays the notes. That payment does not change the 20%. Commission during the hold is separate from that 20%.",
+    body: EQUITY_VESTING,
   },
   {
     label: "The sale",
-    body: "End of year 3, at about 200 booths. The year-3 figures are a planning model: an EBITDA factor on that year's run rate, then the loan payoff, then the 20%. They are not an appraisal.",
+    body: `End of year 3, at about ${EXIT_BOOTHS} booths, when the last equity tranche has vested. A sale or an early exit accelerates any unvested remainder in full. The year-3 figures are a planning model: an EBITDA factor on that year's run rate, then the loan payoff, then the fully vested ${percent(EQUITY_SHARE)}. They are not an appraisal. ${PRETAX_NOTE}`,
   },
   {
     label: "Outside this draft",

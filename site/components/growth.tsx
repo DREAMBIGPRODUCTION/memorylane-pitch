@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { FleetLab } from "@/components/labs";
-import { EXISTING_BOOTH_RULE, cities } from "@/lib/content";
+import { EXISTING_BOOTH_RULE, EQUITY_VESTING, LOAN_BILLING, cities } from "@/lib/content";
 import {
   BRAND,
   CAPITAL,
@@ -15,13 +15,17 @@ import {
   FLOOR_HIGH,
   FLOOR_LOW,
   HARD_MONEY_MONTHS_LONG,
-  HARD_MONEY_MONTHS_SHORT,
   HOLD_YEARS,
   INSTALL_PER_MACHINE,
   LOAN_RATE,
   NEW_BOOTHS,
   PARTNER,
+  LOAN_PRINCIPAL,
   PER_BOOTH_PLAN,
+  PILOT_BOOTHS,
+  PILOT_CAPITAL,
+  PILOT_MIN_GROSS,
+  WAVE_LOAN_PRINCIPAL,
   TRAVEL_ON_BUILD,
   TRAVEL_ON_FIRST,
   TRAVEL_BUILD_MONTH,
@@ -66,23 +70,23 @@ export function Raise() {
             {BRAND} has {EXISTING_BOOTHS} booths. The quiet ones do {money(FLOOR_LOW)} to{" "}
             {money(FLOOR_HIGH)} a month. The venue deck reports {money(SARATOGA_DECK_MONTH)} in
             the first month at Saratoga Race Course. A top month there was {money(SARATOGA_MONTH)}.
-            The first {NEW_BOOTHS} booths are about {money(CAPITAL)} of machines the company owns,
-            plus {money(TRAVEL_ON_FIRST)} of travel, {money(TRAVEL_SHORT_MONTH)} a month while they
-            go in. The company pays the machines, the travel, and the interest. Commission is not
-            used for the notes. The build
-            draws add {money(TRAVEL_BUILD_MONTH)} a month of travel, {money(TRAVEL_ON_BUILD)} in
-            all. The loan is hard money at{" "}
-            {percent(LOAN_RATE)}, paid off in {HARD_MONEY_MONTHS_SHORT} to {HARD_MONEY_MONTHS_LONG}{" "}
-            months, and it does not take equity. I am not paid that capital, and I hold{" "}
-            {percent(EQUITY_SHARE)}. The install right is in the offer. {EXISTING_BOOTH_RULE} The
-            company is sold at the end of year {HOLD_YEARS}.
+            The first {NEW_BOOTHS} booths are {money(CAPITAL)} of machines the company owns,{" "}
+            {money(PER_BOOTH_PLAN)} each. Months 1 and 2 are the {PILOT_BOOTHS}-booth Miami pilot.
+            The owners fund that pilot, {money(PILOT_CAPITAL)}, and it is not a loan. Each of those
+            booths has a {money(PILOT_MIN_GROSS)} a month minimum average gross target, if Memory
+            Lane supplies the {PILOT_BOOTHS} booths within 45 to 60 days. There is no travel stipend
+            until month 3. The company then borrows the rest: {money(LOAN_PRINCIPAL)} in all,
+            machines and stipend. Commission is not used for the notes. {percent(EQUITY_SHARE)} vests at{" "}
+            {NEW_BOOTHS} new booths, at 100 total booths, and at {EXIT_BOOTHS}. A vested tranche
+            locks. The install right is in the offer. {EXISTING_BOOTH_RULE} The company is sold at
+            the end of year {HOLD_YEARS}.
           </p>
           <div className="ask-grid">
             <p className="ask-stat">
-              <span>First {NEW_BOOTHS} booths</span>
-              <strong>{money(CAPITAL + TRAVEL_ON_FIRST)}</strong>
+              <span>Owner-funded pilot</span>
+              <strong>{money(PILOT_CAPITAL)}</strong>
               <small>
-                {money(CAPITAL)} of machines and {money(TRAVEL_ON_FIRST)} of travel
+                {PILOT_BOOTHS} booths. Not a note. The month 3 to 6 notes are {money(WAVE_LOAN_PRINCIPAL)}
               </small>
             </p>
             <p className="ask-stat">
@@ -170,8 +174,9 @@ export function Raise() {
             <p>
               At the same {money(PER_BOOTH_PLAN)} planning allowance, those {path.remaining} are
               about {money(path.capitalAfterRaise)}. From the {path.onGround} booths today to{" "}
-              {EXIT_BOOTHS} is about {money(path.capitalToExit)} of new machines. The company pays
-              those notes too. No equity is sold to fund them.
+              {EXIT_BOOTHS} is about {money(path.capitalToExit)} of new machines. The owners fund
+              the first {PILOT_BOOTHS}. The company borrows the rest, plus the travel stipend.
+              No equity is sold to fund them.
             </p>
           </article>
           <article className="card spaced">
@@ -236,12 +241,12 @@ export function Cities() {
 }
 
 export function Close() {
-  const firstPrincipal = CAPITAL + TRAVEL_ON_FIRST;
+  const firstPrincipal = WAVE_LOAN_PRINCIPAL;
   const firstInterest = hardMoneyInterest(firstPrincipal, LOAN_RATE, HARD_MONEY_MONTHS_LONG);
   const asks = [
     [
       "Confirm the split and the equity",
-      `Locations pay the venue ${percent(VENUE_SHARE)}. Commission is monthly, on each machine's net: the company's ${percent(COMPANY_SHARE)} minus that machine's maintenance. Gross under ${money(RATE_LINE_20)} is ${percent(RATE_LOW)} on up to ${money(RATE_LINE_LOW)} of that net. From ${money(RATE_LINE_20)} until ${money(RATE_LINE_HIGH)} the month is 20% on the whole net. At ${money(RATE_LINE_HIGH)} or more it is 30%. Once the year's gross reaches ${money(RATE_YEAR_20)}, later months hold 20%, unless that month is itself at the 30% line. I hold ${percent(EQUITY_SHARE)} of the company. Memory Lane holders hold ${percent(1 - EQUITY_SHARE)}. The company pays the notes. The sale is at the end of year ${HOLD_YEARS}.`,
+      `Locations pay the venue ${percent(VENUE_SHARE)}. Commission is monthly, on each machine's net: the company's ${percent(COMPANY_SHARE)} minus that machine's maintenance. Gross under ${money(RATE_LINE_20)} is ${percent(RATE_LOW)} on up to ${money(RATE_LINE_LOW)} of that net. From ${money(RATE_LINE_20)} until ${money(RATE_LINE_HIGH)} the month is 20% on the whole net. At ${money(RATE_LINE_HIGH)} or more it is 30%. Once the year's gross reaches ${money(RATE_YEAR_20)}, later months hold 20%, unless that month is itself at the 30% line. ${EQUITY_VESTING} The company pays the notes. The sale is at the end of year ${HOLD_YEARS}.`,
     ],
     [
       "Sign the agreement",
@@ -249,7 +254,7 @@ export function Close() {
     ],
     [
       "Fund the thirty booths",
-      `${money(CAPITAL)} of machines for ${NEW_BOOTHS} booths the company owns, about ${money(PER_BOOTH_PLAN)} each, plus ${money(TRAVEL_ON_FIRST)} of travel at ${money(TRAVEL_SHORT_MONTH)} a month. The company pays that ${money(firstPrincipal)} and ${money(firstInterest)} of 9-month interest. Commission is not used. The build adds ${money(TRAVEL_ON_BUILD)} more travel, ${money(TRAVEL_BUILD_MONTH)} a month, on the same notes. Hard money at ${percent(LOAN_RATE)}, paid off in ${HARD_MONEY_MONTHS_SHORT} to ${HARD_MONEY_MONTHS_LONG} months. It does not take equity.`,
+      `The owners fund the Miami pilot, ${money(PILOT_CAPITAL)} for ${PILOT_BOOTHS} booths at ${money(PER_BOOTH_PLAN)} each, within 45 to 60 days, at a ${money(PILOT_MIN_GROSS)} a month minimum average gross target, and only if Memory Lane supplies those booths. That money is not a loan, and there is no travel stipend in those two months. Months 3 through 6 borrow the next ${NEW_BOOTHS - PILOT_BOOTHS} booths plus ${money(TRAVEL_ON_FIRST)} of stipend, ${money(firstPrincipal)} on the notes, and ${money(firstInterest)} of 9-month interest. Commission is not used. The build adds ${money(TRAVEL_ON_BUILD)} more stipend, ${money(TRAVEL_BUILD_MONTH)} a month, on the same notes. The notes in all are ${money(LOAN_PRINCIPAL)}. ${LOAN_BILLING} Hard money at ${percent(LOAN_RATE)}. It does not take equity.`,
     ],
     [
       "Bring the booth count up to 200",

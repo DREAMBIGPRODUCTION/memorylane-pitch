@@ -6,6 +6,7 @@ import {
   COMPANY_SHARE,
   EXISTING_BOOTHS,
   NEW_BOOTHS,
+  PILOT_BOOTHS,
   PACE_BASE,
   PACE_HIGH,
   PACE_MID,
@@ -16,7 +17,6 @@ import {
   RATE_LINE_LOW,
   RATE_YEAR_20,
   VENUE_SHARE,
-  boothFunding,
   fleetGross,
   locationEconomics,
   machineNetMonth,
@@ -281,8 +281,8 @@ export function FleetLab() {
         {EXISTING_BOOTHS} booths you have, at {money(monthlyEach)} each, are{" "}
         {money(fleet.existingMonthly)} a month, {money(fleet.existingAnnual)} a year.
         {onProposal
-          ? ` This wave is ${NEW_BOOTHS} booths and ${money(CAPITAL)} of machines. The company pays ${money(boothFunding(NEW_BOOTHS).company)}. Commission is not used.`
-          : ` The proposal on the table stays ${NEW_BOOTHS} booths and ${money(CAPITAL)} of machines, paid by the company. This row is a variation at the same ${money(PER_BOOTH_PLAN)} planning figure.`}
+          ? ` This wave is ${NEW_BOOTHS} booths and ${money(CAPITAL)} of machines. The owners fund the first ${PILOT_BOOTHS}, ${money(PILOT_BOOTHS * PER_BOOTH_PLAN)}. The company borrows the other ${NEW_BOOTHS - PILOT_BOOTHS}. Commission is not used.`
+          : ` The proposal on the table stays ${NEW_BOOTHS} booths and ${money(CAPITAL)} of machines. The owners fund the first 10. This row is a variation at the same ${money(PER_BOOTH_PLAN)} planning figure.`}
       </p>
       <p className="fine">
         This row is gross. The venue&apos;s share, maintenance, and commission come off location

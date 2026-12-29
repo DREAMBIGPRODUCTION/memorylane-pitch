@@ -2,11 +2,20 @@
 
 export const PARTNER = "Dreamstate Ventures Inc.";
 export const BRAND = "Memory Lane";
-export const CAPITAL = 300_000;
 export const NEW_BOOTHS = 30;
 export const EXISTING_BOOTHS = 4;
 export const EXIT_BOOTHS = 200;
-export const PER_BOOTH_PLAN = CAPITAL / NEW_BOOTHS;
+/** Hardware planning allowance for one booth. Not a vendor quote. */
+export const BOOTH_COST = 8_000;
+export const CAPITAL = NEW_BOOTHS * BOOTH_COST;
+export const PER_BOOTH_PLAN = BOOTH_COST;
+/** Months 1-2: the Miami pilot. Ten new booths, funded by the owners, not by a note. */
+export const PILOT_BOOTHS = 10;
+export const PILOT_END_MONTH = 2;
+/** Owners pay this. It is not part of the loan. */
+export const PILOT_CAPITAL = PILOT_BOOTHS * BOOTH_COST;
+/** Minimum average gross target for each Miami pilot booth. */
+export const PILOT_MIN_GROSS = 4_000;
 export const FLOOR_LOW = 3_000;
 export const FLOOR_HIGH = 5_000;
 /** Planning cases for a booth's monthly gross. Separate from the $3,000–$5,000 results already on the ground. */
@@ -247,7 +256,7 @@ export type ExitPath = {
   capitalToExit: number;
 };
 
-/** Planning path from the booths on the ground to a 200-booth sale. Not a committed raise past the first $300,000. */
+/** Planning path from the booths on the ground to a 200-booth sale. Not a committed raise past the first 30 machines. */
 export function exitPath(): ExitPath {
   const onGround = EXISTING_BOOTHS;
   const afterRaise = onGround + NEW_BOOTHS;
@@ -308,15 +317,32 @@ export const SERVICE_RESERVE = 75;
 export const CITY_COUNT = 11;
 /** Standing city management, per city per month. The broker's 8% and event labor sit outside this. */
 export const CITY_OVERHEAD = 3_000;
-/** Travel reserve drawn with the first 30 booths, per month for the six months they go in. */
+/**
+ * Travel stipend paid to Dreamstate, drawn inside the notes, never from commission.
+ * Months 1-2, the Miami pilot: $0. Months 3-6: $4,000. Months 7-24: $8,000. Then $0.
+ */
 export const TRAVEL_SHORT_MONTH = 4_000;
 export const TRAVEL_SHORT_MONTHS = 6;
-/** Travel reserve drawn with each build-phase group, per month through month 24. */
 export const TRAVEL_BUILD_MONTH = 8_000;
 export const TRAVEL_BUILD_MONTHS = 18;
-export const TRAVEL_ON_FIRST = TRAVEL_SHORT_MONTH * TRAVEL_SHORT_MONTHS;
+export const TRAVEL_ON_FIRST = TRAVEL_SHORT_MONTH * (TRAVEL_SHORT_MONTHS - PILOT_END_MONTH);
 export const TRAVEL_ON_BUILD = TRAVEL_BUILD_MONTH * TRAVEL_BUILD_MONTHS;
 export const TRAVEL_RESERVE = TRAVEL_ON_FIRST + TRAVEL_ON_BUILD;
+/** New booths on the notes. The Miami pilot is not one of them. */
+export const LOAN_BOOTHS = EXIT_BOOTHS - EXISTING_BOOTHS - PILOT_BOOTHS;
+export const LOAN_MACHINES = LOAN_BOOTHS * BOOTH_COST;
+/** 186 booths at $8,000, plus the $160,000 travel stipend. */
+export const LOAN_PRINCIPAL = LOAN_MACHINES + TRAVEL_RESERVE;
+/** Earlier all-loan reading, pilot included. A footnote, not the note. */
+export const PRIOR_ALL_LOAN = (EXIT_BOOTHS - EXISTING_BOOTHS) * BOOTH_COST + TRAVEL_RESERVE;
+/** Months 3-6: the other 20 machines, plus the stipend in that window. */
+export const WAVE_LOAN_MACHINES = (NEW_BOOTHS - PILOT_BOOTHS) * BOOTH_COST;
+export const WAVE_LOAN_PRINCIPAL = WAVE_LOAN_MACHINES + TRAVEL_ON_FIRST;
+/** First month that draws a note. The pilot months do not. */
+export const FIRST_LOAN_MONTH = PILOT_END_MONTH + 1;
+/** Last placement month. Its note is the last one. */
+export const LAST_DRAW_MONTH = TRAVEL_SHORT_MONTHS + TRAVEL_BUILD_MONTHS;
+
 /**
  * Paid to Dreamstate on top of commission, from the month the first 30 booths are in.
  * Steps up once company cash, before this fee, has cleared the trigger for three months.
@@ -328,10 +354,12 @@ export const MANAGEMENT_FEE_START = 6;
 export const MANAGEMENT_FEE_TRIGGER = 200_000;
 export const MANAGEMENT_FEE_STREAK = 3;
 
-/** Travel added to the hard-money draw in this plan month. Zero after the build. */
+/** Travel stipend drawn on this month's note and paid to Dreamstate. Zero in the pilot and after month 24. */
 export function travelInMonth(month: number): number {
-  if (month >= 1 && month <= TRAVEL_SHORT_MONTHS) return TRAVEL_SHORT_MONTH;
-  if (month <= TRAVEL_SHORT_MONTHS + TRAVEL_BUILD_MONTHS) return TRAVEL_BUILD_MONTH;
+  if (month > PILOT_END_MONTH && month <= TRAVEL_SHORT_MONTHS) return TRAVEL_SHORT_MONTH;
+  if (month > TRAVEL_SHORT_MONTHS && month <= TRAVEL_SHORT_MONTHS + TRAVEL_BUILD_MONTHS) {
+    return TRAVEL_BUILD_MONTH;
+  }
   return 0;
 }
 
@@ -346,7 +374,7 @@ export const HOLD_MONTHS = 36;
  * One permanent install day. A crew of two is $500. The truck rental is $200.
  * Three machines go in that day, so a machine is $700 / 3, about $233.
  * The four booths already on the ground are not installed again.
- * This is cash on the day. It is not taken out of the $10,000 allowance, and it is not an event truck.
+ * This is cash on the day. It is not taken out of the booth allowance, and it is not an event truck.
  */
 export const INSTALL_CREW = 500;
 export const INSTALL_TRUCK = 200;
@@ -359,6 +387,16 @@ export const LOAN_RATE = 0.14;
 /** Hard money is interest-only and paid off inside this window. */
 export const HARD_MONEY_MONTHS_SHORT = 6;
 export const HARD_MONEY_MONTHS_LONG = 9;
+
+/**
+ * Payoff month for a note drawn in `drawMonth`.
+ * Nine billing months inclusive: a month-3 draw pays off in month 11.
+ * The short window uses the same count: that month-3 draw pays off in month 8.
+ */
+export function loanPayoffMonth(drawMonth: number, termMonths = HARD_MONEY_MONTHS_LONG): number {
+  return drawMonth + termMonths - 1;
+}
+
 /** Kept for the amortizing helper. The proposal uses the hard-money window above. */
 export const LOAN_TERM_MONTHS = 60;
 export const MULTIPLE_LOW = 3;
@@ -557,7 +595,7 @@ export type YearThree = {
   loanPrincipal: number;
   /** Principal taken from commission. Zero: the company pays the notes. */
   dreamstateOnLoan: number;
-  /** Machine allowance plus the travel reserve. The company pays this, and the interest. */
+  /** Notes plus the travel reserve. The pilot is not in this. The company pays it, and the interest. */
   companyOnLoan: number;
   /** Interest-only monthly cost at the hard-money rate. */
   loanPayment: number;
@@ -615,8 +653,8 @@ export function yearThree(input: {
   const ebitda = pool - overhead - commission - managementFee;
   const enterpriseValue = ebitda * multiple;
   const travelReserve = booths === EXIT_BOOTHS ? TRAVEL_RESERVE : 0;
-  const loanPrincipal =
-    Math.max(0, booths - EXISTING_BOOTHS) * PER_BOOTH_PLAN + travelReserve;
+  const loanedBooths = Math.max(0, booths - EXISTING_BOOTHS - PILOT_BOOTHS);
+  const loanPrincipal = loanedBooths * PER_BOOTH_PLAN + travelReserve;
   const monthlyInterest = (loanPrincipal * annualRate) / 12;
   const interestShort = hardMoneyInterest(loanPrincipal, annualRate, HARD_MONEY_MONTHS_SHORT);
   const interestLong = hardMoneyInterest(loanPrincipal, annualRate, HARD_MONEY_MONTHS_LONG);
@@ -659,7 +697,7 @@ export function yearThree(input: {
 }
 
 export function money(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "n/a";
   return usd.format(Math.round(value));
 }
 
@@ -668,7 +706,7 @@ export function percent(rate: number): string {
 }
 
 export function months(value: number): string {
-  if (!Number.isFinite(value)) return "—";
+  if (!Number.isFinite(value)) return "n/a";
   const rounded = Math.round(value * 10) / 10;
   const text = Number.isInteger(rounded) ? rounded.toFixed(0) : rounded.toFixed(1);
   return `${text} ${rounded === 1 ? "month" : "months"}`;

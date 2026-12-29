@@ -126,8 +126,9 @@ export function Work() {
           The background is technical production for events and festivals, and producing events in
           Miami. That is how the rooms get opened: the same way a show gets a site, a crew, and a
           yes. The eleven cities are markets where that work already travels. Venue partnerships
-          are how rooms get opened on the way to about {EXIT_BOOTHS}. The machines themselves are
-          financed with hard money, paid off in a few months, and no equity is sold. Names of
+          are how rooms get opened on the way to about {EXIT_BOOTHS}. The Miami pilot is funded by
+          the owners. The machines after that are financed with hard money, paid off in a few
+          months, and no equity is sold. Names of
           partners and rooms stay off this page until the agreement is signed.
         </p>
         <div className="split">
@@ -207,7 +208,8 @@ export function Gate() {
             <h3>Agree the rates</h3>
             <p>
               The monthly 15, 20, and 30 schedule, on each machine&apos;s net, and the{" "}
-              {percent(EQUITY_SHARE)} equity. We do not skip the signature.
+              {percent(EQUITY_SHARE)} that vests at 30 new booths, at 100 total booths, and at 200
+              total booths. We do not skip the signature.
             </p>
           </article>
           <article className="step">
@@ -303,8 +305,9 @@ export function Rates() {
             counts, if you collect it on that machine, before the split. The rate is not applied
             to the fleet as one number, and it is not a percent of the capital. The company pays
             the notes on the new booths, principal and interest. That payment is not taken out of
-            this commission. The {percent(EQUITY_SHARE)} of the company is a separate holding, and
-            paying the notes does not change it.
+            this commission. The {percent(EQUITY_SHARE)} vests in milestones. It is not granted at
+            signing. Paying the notes does not vest a tranche and does not unwind one that has
+            vested.
           </p>
         </div>
         <div className="define">
@@ -530,9 +533,10 @@ export function Terms() {
         </p>
         <h2>The agreement, in plain words.</h2>
         <p className="deck">
-          Commission is paid monthly on each machine&apos;s net. Equity is {percent(EQUITY_SHARE)}{" "}
-          of the company, sold at the end of year 3. If either definition is wrong, change it
-          here, before anyone is introduced.
+          Commission is paid monthly on each machine&apos;s net. Equity vests up to{" "}
+          {percent(EQUITY_SHARE)} and is fully vested at 200 booths. The master agreement and the
+          four exhibits are on the <a className="text-link" href="/agreement">agreement page</a>.
+          If a definition is wrong, change it here, before anyone is introduced.
         </p>
         <div className="terms">
           {terms.map((term) => (

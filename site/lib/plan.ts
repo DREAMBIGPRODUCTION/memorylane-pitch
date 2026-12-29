@@ -13,6 +13,8 @@ import {
   MANAGEMENT_FEE_TRIGGER,
   NEW_BOOTHS,
   PER_BOOTH_PLAN,
+  PILOT_BOOTHS,
+  PILOT_END_MONTH,
   TRAVEL_BUILD_MONTHS,
   TRAVEL_SHORT_MONTHS,
   VENUE_SHARE,
@@ -63,9 +65,9 @@ export type PlanMonth = {
    * Nothing in the commission pays the note.
    */
   companyCash: number;
-  /** Commission plus the management fee. The notes are not deducted. */
+  /** Commission, the management fee, and the travel stipend paid this month. The notes are not deducted from commission. */
   dreamstateCash: number;
-  /** Machine net minus city overhead, install, full interest, and the full principal balloon. */
+  /** Company cash plus what I keep. The stipend is included when it is paid, and repaid inside a later balloon. */
   combinedCash: number;
   companyCashRunning: number;
   dreamstateCashRunning: number;
@@ -105,16 +107,19 @@ export type PhaseRollup = {
 const SHORT_END = TRAVEL_SHORT_MONTHS;
 const BUILD_END = TRAVEL_SHORT_MONTHS + TRAVEL_BUILD_MONTHS;
 
-/** New booths placed in each of the 36 months. Sums to every new machine. */
+/**
+ * New booths placed in each of the 36 months.
+ * Pilot: 10 across months 1-2. Wave 1 completion: 20 across months 3-6.
+ * National scale-up: the remaining 166 across months 7-24.
+ */
 function placements(): number[] {
   const placed = Array.from({ length: HOLD_MONTHS }, () => 0);
-  const shortBase = Math.floor(NEW_BOOTHS / SHORT_END);
-  let shortExtra = NEW_BOOTHS - shortBase * SHORT_END;
-  for (let month = 1; month <= SHORT_END; month += 1) {
-    const add = shortExtra > 0 ? 1 : 0;
-    shortExtra -= add;
-    placed[month - 1] = shortBase + add;
-  }
+  const pilotMonths = PILOT_END_MONTH;
+  const pilotEach = PILOT_BOOTHS / pilotMonths;
+  for (let month = 1; month <= pilotMonths; month += 1) placed[month - 1] = pilotEach;
+  const waveMonths = SHORT_END - PILOT_END_MONTH;
+  const waveEach = (NEW_BOOTHS - PILOT_BOOTHS) / waveMonths;
+  for (let month = PILOT_END_MONTH + 1; month <= SHORT_END; month += 1) placed[month - 1] = waveEach;
   const buildMonths = BUILD_END - SHORT_END;
   const remaining = EXIT_BOOTHS - EXISTING_BOOTHS - NEW_BOOTHS;
   const base = Math.floor(remaining / buildMonths);
@@ -125,6 +130,12 @@ function placements(): number[] {
     placed[month - 1] = base + add;
   }
   return placed;
+}
+
+/** Machine principal on the note, plus this month's stipend. The pilot is not borrowed. */
+function notePrincipal(month: number, count: number): number {
+  const machines = month <= PILOT_END_MONTH ? 0 : count * PER_BOOTH_PLAN;
+  return machines + travelInMonth(month);
 }
 
 function phaseOf(month: number): PhaseId {
@@ -176,11 +187,19 @@ export function buildPlan(monthlyGross = EVAL_MONTH): { months: PlanMonth[]; pha
     }
   });
 
-  const draws = placed.map((count, index) => ({
-    principal: count * PER_BOOTH_PLAN + travelInMonth(index + 1),
-    start: index + 1,
-    end: index + HARD_MONEY_MONTHS_LONG,
-  }));
+  const draws = placed.flatMap((count, index) => {
+    const month = index + 1;
+    const principal = notePrincipal(month, count);
+    if (principal <= 0) return [];
+    return [
+      {
+        principal,
+        start: month,
+        // Nine billing months inclusive: the month-3 draw pays off in month 11.
+        end: index + HARD_MONEY_MONTHS_LONG,
+      },
+    ];
+  });
 
   let earning = EXISTING_BOOTHS;
   let commissionSoFar = 0;
@@ -220,8 +239,8 @@ export function buildPlan(monthlyGross = EVAL_MONTH): { months: PlanMonth[]; pha
     else feeStreak = 0;
     if (feeStreak >= MANAGEMENT_FEE_STREAK) feeStepped = true;
     const companyCash = preFeeCompany - managementFee;
-    const dreamstateCash = commission - dreamstateDue + managementFee;
-    const combinedCash = machineNet - overhead - install - interest - principalDue;
+    const dreamstateCash = commission - dreamstateDue + managementFee + travel;
+    const combinedCash = machineNet - overhead - install - interest - principalDue + travel;
     commissionSoFar += commission;
     dreamstateSoFar += dreamstateDue;
     companyCashRunning += companyCash;
@@ -244,7 +263,7 @@ export function buildPlan(monthlyGross = EVAL_MONTH): { months: PlanMonth[]; pha
       overhead,
       ebitda,
       install,
-      principalDrawn: count * PER_BOOTH_PLAN + travel,
+      principalDrawn: notePrincipal(month, count),
       principalDue,
       dreamstateDue,
       companyPrincipalDue,
